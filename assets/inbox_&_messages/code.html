@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inbox &amp; Messages</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            height: 3px;
+            background-color: #2badee;
+            border-radius: 3px 3px 0 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col max-w-[480px] mx-auto border-x border-slate-200 dark:border-slate-800">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-10 bg-background-light dark:bg-background-dark/95 backdrop-blur-md">
+<div class="flex items-center px-4 py-4 justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-6">Messages</h2>
+<div class="flex items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-2xl">search</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex border-b border-slate-200 dark:border-slate-800 justify-between">
+<a class="flex flex-col items-center justify-center pt-3 pb-3 flex-1 relative" href="#">
+<p class="text-sm font-bold text-primary">Rentals</p>
+<div class="absolute bottom-0 w-full active-tab-indicator"></div>
+</a>
+<a class="flex flex-col items-center justify-center pt-3 pb-3 flex-1" href="#">
+<p class="text-sm font-bold text-slate-500 dark:text-[#92b7c9]">Lending</p>
+</a>
+</div>
+</div>
+</header>
+<!-- Message List -->
+<main class="flex-1 overflow-y-auto">
+<!-- Message Row 1 -->
+<div class="flex items-center gap-4 px-4 py-4 border-b border-slate-100 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-slate-200 dark:border-slate-700" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAso9lRHll9i4iqcfWooGKrmLhZGDpLG7m3qXu4-LVrRd0F2XQNGcjNzWVrfmRpkU7PPHPJKRfBTaPs5TQktl0g5c6AU2AvJG9sTd-mTDHgPJzOPL8U19y75LKRXjBJ6LRBo6Wlcx10kIO8pjQpR5S2lfV4fC6CVTOjTtjqnZ303aoW7lrkkS8M8QHcNm8w8B2mg_fuMgZO7nHIie9RtHnoBaawBHdZ9jdz0rg9aJqTgW7GcWWHOzva-oRUGnPKtv3F3MachiQdnCdS");'>
+</div>
+<div class="absolute bottom-0 right-0 h-3.5 w-3.5 bg-green-500 border-2 border-white dark:border-background-dark rounded-full"></div>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2">
+<p class="text-base font-bold truncate">Aarav Sharma</p>
+<p class="text-[12px] text-slate-500 dark:text-[#92b7c9] shrink-0">10:45 AM</p>
+</div>
+<p class="text-slate-600 dark:text-[#92b7c9] text-sm font-normal line-clamp-1">Can I pick up the Sherwani on Friday?</p>
+</div>
+<div class="shrink-0 flex flex-col items-end gap-1">
+<div class="h-12 w-12 rounded-lg bg-center bg-cover border border-slate-200 dark:border-slate-700" data-alt="Item thumbnail Sherwani traditional wear" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9nHMWtyaXy8UYSFC4CC6Oi-SyA7qEzC3v0RF7RQl-qu331j3guj-evZUZpPBqd3_SSSJeLz6puNOGZWq0RJgG-jqwyCRyyDryHymp3DRMzKoqcWpWXr0Suqpw22OsKcatG_O7pOg2SX4hFLQVem41jen9sZwibe2MyfSP960zT4w22PXI0Q8smhqlLm9YGPQ7nTurC1mrKcSEXI9HvMdVlymszjJ7duPagKDzjjnUnHdfNd2L_7pUfYWJK5OeFD4Oc0ge1I0_yJ6b");'>
+</div>
+</div>
+</div>
+<!-- Message Row 2 -->
+<div class="flex items-center gap-4 px-4 py-4 border-b border-slate-100 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer bg-primary/5">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-slate-200 dark:border-slate-700" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgej4tC7ukmwMVrkOXYIigtkVj2ADdqwVcDOKfNTpMK9lISyDTMyCQclnSZolTnqQQEVqU4dULdVNbBGGr9RZd9mjqoAtfF3Fj8YXBj_LhjnpV8D9V-dGVPbpziCoCO9nHlbrm6LnfeFMMgvNDVKmOlOa1uMQcLv-en--HNYXpcpxHsDmEzkXzCu2FXJPoibifOoyTCegUpuw3el8nTIhVnDCftAtJw2ih0sgQd-krytaqPdeVFJsFp1ULrLAB-8dxn7cgMyvJTl5f");'>
+</div>
+<div class="absolute -top-0.5 -left-0.5 h-3 w-3 bg-primary rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2">
+<p class="text-base font-bold truncate">Sarah Jenkins</p>
+<p class="text-[12px] text-primary font-semibold shrink-0">Just now</p>
+</div>
+<p class="text-slate-900 dark:text-white text-sm font-semibold line-clamp-1">The ball is fully inflated and ready!</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-12 rounded-lg bg-center bg-cover border border-slate-200 dark:border-slate-700" data-alt="Item thumbnail Basketball sports equipment" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARaznNbQTGAIkgl9X8KSw5J7sPmAR1xSg0syv2Y5a-pA818W_o6jqZ4Q90I7JkiQEY3i1dQjNX20U67ZC9oC6PZRZyfBeS-KStqoqDa4c5jdZdDthMzoL1NqvAWQMoEbCtjMtgEKU8pTF7fomwSSFkBHu1tnjZntidOkod5euU2GBJ_6aiswRrrIX7T2uzq4bgF21DG1GpmXKrzve6vumcWlJVs_US9Ai67UEK5mRjGu8-eWhXxrHr86EWrFAJT21T9PZA2Enoaufr");'>
+</div>
+</div>
+</div>
+<!-- Message Row 3 -->
+<div class="flex items-center gap-4 px-4 py-4 border-b border-slate-100 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-slate-200 dark:border-slate-700" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQKk74MV5CHebcxJz_vAlwZJlcNWaPijtN0o0MmZXAEScW8iXD-EPNfvCaH-x62JS9sfN6iqtzSAJlgZQ33xhhqKmny0PwWTZvfh4mSaqDR0SY3hxRgIa1Be8UYtLEDDFL7UQtgmFqkStgXDuQtzSMEy698XhjHsTZ7tEecV9uIzIiQNxYLo9CjJRl63y5MRd0-lZIwTINhNXAg1kRcCjI5dSz4pzsMG9fSXxATQW_2mvcGMyCTxmwZdAhkX42188ErSrH07ZieTnz");'>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2">
+<p class="text-base font-bold truncate">Priya Patel</p>
+<p class="text-[12px] text-slate-500 dark:text-[#92b7c9] shrink-0">Yesterday</p>
+</div>
+<p class="text-slate-600 dark:text-[#92b7c9] text-sm font-normal line-clamp-1">I've just sent over the rental agreement for the camera.</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-12 rounded-lg bg-center bg-cover border border-slate-200 dark:border-slate-700" data-alt="Item thumbnail DSLR camera" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAnZ7_HeJHZ2I-IE870NqwUm2v5EK4DWKGwAF61sJjNDZG_EqEw9mN_b7MiVn0W7Uz8DOW6QjWUXdP9leLo9ZEMxfZ_8au4ZHdOy9y6fmmDUwK8JR8JtMxep5x5jBPmIex-LzlNYv8_ZS0Hh0kB5e9Pq4kQYhX2rMiu1Zo9zYJMIkJ-DU2CZJzRVdY6pcMpyemZtL3chAXMJokcofp03XdshAew0XVW17ldTz7VtxIIp3M4PO-LQEb7MLNDAJ3HSrikipL3V6elvU3T");'>
+</div>
+</div>
+</div>
+<!-- Message Row 4 -->
+<div class="flex items-center gap-4 px-4 py-4 border-b border-slate-100 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-slate-200 dark:border-slate-700" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDRffhqQwAOmAouVGqEHvsi_0A8scf93fjaSMBQG5b-LT2ypiSJku5bgdlFMb2tSEdtOvwuzZeWnQHR-kynWUB3OtIG064EWyYqQDaE0CS_jYXwkCVcjUHG-itPYz2yuchFmJTo_7RNiwH7II81CC-kah2vdtxtJ83Wjx6W5WAqPS9scJi6ex3VQAn2apQRU512oTZeJ6ZEDLxo7FtlSy78fAEI41ofnsP-nC_btPVif7HdirS-aOQU71u7ikhMeuJYA0fvyOa5R25a");'>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2">
+<p class="text-base font-bold truncate">James Wilson</p>
+<p class="text-[12px] text-slate-500 dark:text-[#92b7c9] shrink-0">Mon</p>
+</div>
+<p class="text-slate-600 dark:text-[#92b7c9] text-sm font-normal line-clamp-1">The surfboard is great! Thanks for the wax tips.</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-12 rounded-lg bg-center bg-cover border border-slate-200 dark:border-slate-700" data-alt="Item thumbnail Surfboard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBfpVSw18v7j60a2Ke0H5lniEiSR_uSrpmglWusn22fX-4myVhM5HB58_K-UKW2hEnWlhZI5RebjgRtHEJZmLLwZYeKpwoN4nHphMyCZiGBbiDJs7nFPoWaADYfyUC095gUIAFfrKphJDJJLeYR6FG9VIudiMf6HGkzCt_R3RQRt9z1s6DDf6vYuc3m7JtvqNiHsItBbLAUF8YNGK1RY0jdJpvxBjici0tN7FMXoUCHOKp0tHZL8CrPtGFVcFv6eZUXP5Cj3Gh7ZV-t");'>
+</div>
+</div>
+</div>
+<!-- Message Row 5 -->
+<div class="flex items-center gap-4 px-4 py-4 border-b border-slate-100 dark:border-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 border border-slate-200 dark:border-slate-700" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDk-cAY49hXSwV9OYY4MZPsO6rW2aPhg7ZhB6w9HO8ijVef5knBGnon-1kc_VT1aFA53Fc9UbkfC40ZcP33ISCFL5bWffKrT44Z-sFi-WKJ9jEKmci2AwtFnlezHnU8BL9joxioY8LKIqoV_7rC2yRKXFQWWZnyiLD1T4ugBC-mqTpL91FGVlw4faY7lwyG9h36VcRQLwvOIYaPK4T5Q4FDl88vnHd-IJ70z3e5DvIzgl6irzVi1otW7ouzHQ75t4ktuB60IO7CEEvl");'>
+</div>
+<div class="flex flex-col justify-center flex-1 min-w-0">
+<div class="flex justify-between items-baseline gap-2">
+<p class="text-base font-bold truncate">Elena Rodriguez</p>
+<p class="text-[12px] text-slate-500 dark:text-[#92b7c9] shrink-0">Oct 12</p>
+</div>
+<p class="text-slate-600 dark:text-[#92b7c9] text-sm font-normal line-clamp-1">Is the camping tent still available for next weekend?</p>
+</div>
+<div class="shrink-0">
+<div class="h-12 w-12 rounded-lg bg-center bg-cover border border-slate-200 dark:border-slate-700" data-alt="Item thumbnail Camping Tent" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgTz3m3FLxgKIY0mJKT77oRIwxh5DZ_sUO9nynhB7oaA-1vZ3yP45peAw6AM61fBfRRugEV0uhzy5PKIlAHMVFUddvNtSQ379zZ7w-0LqTEZfKvFmo3wEvY3SaLLQbo7C_FAr0pjE04R7x9qT43NqjAb0DzKcTNyjScY7YnKHD7h6G3qKsbNHq7UCvSOxBC5ScwO3krw7N2hdhZMljW0O8IC_oG07B-Sh5xmN2boo0OOtUzolsUOJD-2akTMpRrOOA7mpm9uWSjMw5");'>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<nav class="sticky bottom-0 bg-background-light dark:bg-background-dark/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-6 py-2 pb-6 flex justify-between items-center">
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[28px] text-slate-400 dark:text-[#92b7c9]">home</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-[#92b7c9]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[28px] text-slate-400 dark:text-[#92b7c9]">explore</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-[#92b7c9]">Browse</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="text-[10px] font-bold text-primary">Messages</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[28px] text-slate-400 dark:text-[#92b7c9]">history</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-[#92b7c9]">Orders</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-[28px] text-slate-400 dark:text-[#92b7c9]">person</span>
+<span class="text-[10px] font-medium text-slate-400 dark:text-[#92b7c9]">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button for New Chat -->
+<div class="fixed bottom-24 right-4 sm:right-[calc(50%-220px)]">
+<button class="bg-primary text-white h-14 w-14 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95">
+<span class="material-symbols-outlined text-2xl">edit_square</span>
+</button>
+</div>
+</body></html>

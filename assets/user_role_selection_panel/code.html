@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Role Selection Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .role-card-active {
+            border: 2px solid #2badee;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto bg-background-dark shadow-2xl">
+<!-- Top App Bar -->
+<div class="flex items-center bg-transparent p-4 pb-2 justify-between z-20 absolute top-0 w-full">
+<div class="text-white flex size-12 shrink-0 items-center justify-center rounded-full bg-black/20 backdrop-blur-md">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Choose Your Role</h2>
+</div>
+<!-- Role Selection Panels -->
+<div class="flex flex-col h-full w-full">
+<!-- Renter Panel (Top Half) -->
+<div class="relative flex-1 group cursor-pointer transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Person wearing a luxury designer sherwani outfit" style='background-image: linear-gradient(180deg, rgba(16, 28, 34, 0.6) 0%, rgba(16, 28, 34, 0) 40%, rgba(16, 28, 34, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbLmgx6adOhPkjECSUQSukC9HWzksn--DiG-UWxc3vbOA_lS4G-b0rLI1HV_v42hy8ZfmWS_yS2JvyBaIL5YN8g-DLhfDaKFi5tLEYyYHGQn1eNv4W5oUXkNdyjzNeGJ3_6XO-wM_GG9IqmQuluGCBvGMvkjLle5vt-SzcMsIrUZMDQYNmP8TdDlY5hdIgdS00Mk1m5QSkx4173gthNOeTtikFwGKyjr33UdKEF8NP7Mtt3dmic3Y_WHJ7iCx5648NvMrLGaZ8FY4S");'>
+</div>
+<div class="absolute inset-x-0 bottom-0 p-8 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="text-3xl font-extrabold tracking-tight">Renter</span>
+<div class="flex items-center justify-center size-6 rounded-full bg-primary text-background-dark">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+</div>
+<p class="text-white/80 text-base font-medium leading-tight max-w-[260px]">
+                        I want to discover and rent exclusive items for special occasions.
+                    </p>
+</div>
+</div>
+<!-- Divider (Visual Only) -->
+<div class="h-[1px] w-full bg-white/10 z-10"></div>
+<!-- Lender Panel (Bottom Half) -->
+<div class="relative flex-1 group cursor-pointer transition-all duration-300">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="Someone photographing a high-end camera for rent" style='background-image: linear-gradient(180deg, rgba(16, 28, 34, 0.1) 0%, rgba(16, 28, 34, 0.9) 80%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBVbzuYrcszHygeMqXcCaBXeRCrfnbc98hDqyp_X8pZmw8GNXtU2I5CRZ9jKIeqKNKTWwhv7WzVb16YBe7qw4MdDdRfJhB-JqPa0R53Ym5tci-iVgtyGqdEi6TWyGWHTw8rkrPcdOOOub3RTZ5xYikseRLQ5p3pWDkI0V5jxOURtrlt0KhOV3kRqsFV9CDMyIwi5Xo8T54Mif-dblvlWyVh8SJ4W6d6b1uahgj4sSIpan4odqc4FWACsXeR4udqUqTl1HyqgdN-qcTu");'>
+</div>
+<div class="absolute inset-x-0 bottom-0 pb-32 px-8 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<span class="text-3xl font-extrabold tracking-tight">Lender</span>
+<div class="hidden items-center justify-center size-6 rounded-full border border-white/30">
+<!-- Hidden until selected in actual app logic -->
+</div>
+</div>
+<p class="text-white/80 text-base font-medium leading-tight max-w-[260px]">
+                        I want to list and earn from my items while maintaining full control.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Sticky Footer with Get Started Button -->
+<div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent pt-12 z-30">
+<div class="flex flex-col gap-4">
+<button class="flex min-w-[84px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary text-background-dark text-lg font-extrabold leading-normal tracking-wide shadow-[0_8px_30px_rgb(43,173,238,0.3)] hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="truncate">Get Started</span>
+</button>
+<p class="text-center text-white/40 text-xs font-medium">
+                    You can switch between roles anytime in your profile settings.
+                </p>
+</div>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-6 bg-background-dark"></div>
+</div>
+</body></html>

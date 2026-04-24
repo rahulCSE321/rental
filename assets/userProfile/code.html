@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lister Profile View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col pb-20">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 ios-blur flex items-center p-4 justify-between border-b border-gray-200 dark:border-[#325567]">
+<div class="text-gray-800 dark:text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined cursor-pointer">arrow_back_ios</span>
+</div>
+<h2 class="text-gray-800 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Lister Profile</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex items-center justify-center text-gray-800 dark:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</nav>
+<!-- Profile Header Section -->
+<header class="p-4 pt-6">
+<div class="flex flex-col gap-6 items-start">
+<div class="flex gap-5 items-center">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24 border-2 border-primary" data-alt="Portrait of a smiling professional male lender" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAc7kTm9Z6GpTdQox_KdkAJHL-_X8TCzPdzUjZgfTQRK_8w5KDK4YQnaGviLAFrmOZFGd7htx2Kny1MCvWRfNdffA47CWg3R5BGiDEo-JtvyYZuW7w4jof81sWWesKUbsuFNHu_Qf6WwimLh3lohInUpx_Ud-XCoq_TBLn8ObER9ZEyT3adxZMNlMCWYm5c9IiCRtn2bQKhgKFPmpnnkCS3u94MTZWsreA3bwXQclM5qF2NMU2tusk1veCDXM1HjMCO3tGo08n3qrO5");'>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary rounded-full p-1 border-2 border-background-dark">
+<span class="material-symbols-outlined text-[14px] text-background-dark font-bold leading-none">check</span>
+</div>
+</div>
+<div class="flex flex-col justify-center">
+<h1 class="text-gray-800 dark:text-white text-2xl font-bold leading-tight">Aarav Sharma</h1>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm">location_on</span>
+<p class="text-gray-500 dark:text-[#92b7c9] text-sm font-medium">Mumbai, IN • Professional Lender</p>
+</div>
+</div>
+</div>
+<div class="flex w-full gap-3">
+<button class="flex-1 cursor-pointer items-center justify-center rounded-lg h-11 px-4 bg-gray-200 dark:bg-[#233c48] text-gray-800 dark:text-white text-sm font-bold tracking-tight transition-all active:scale-95">
+                    Message
+                </button>
+<button class="flex-1 cursor-pointer items-center justify-center rounded-lg h-11 px-4 bg-primary text-white text-sm font-bold tracking-tight transition-all active:scale-95 shadow-lg shadow-primary/20">
+                    Follow
+                </button>
+</div>
+</div>
+</header>
+<!-- Profile Stats -->
+<section class="px-4 py-2">
+<div class="flex gap-3">
+<div class="flex-1 flex flex-col gap-1 rounded-xl border border-gray-200 dark:border-[#325567] bg-white/5 p-4 items-center text-center">
+<p class="text-gray-800 dark:text-white text-xl font-bold">158</p>
+<p class="text-gray-500 dark:text-[#92b7c9] text-xs font-medium uppercase tracking-wider">Rents</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 rounded-xl border border-gray-200 dark:border-[#325567] bg-white/5 p-4 items-center text-center">
+<p class="text-gray-800 dark:text-white text-xl font-bold">2.4k</p>
+<p class="text-gray-500 dark:text-[#92b7c9] text-xs font-medium uppercase tracking-wider">Followers</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 rounded-xl border border-gray-200 dark:border-[#325567] bg-white/5 p-4 items-center text-center">
+<div class="flex items-center gap-1">
+<p class="text-gray-800 dark:text-white text-xl font-bold">4.9</p>
+<span class="material-symbols-outlined text-primary text-[16px] fill-1">star</span>
+</div>
+<p class="text-gray-500 dark:text-[#92b7c9] text-xs font-medium uppercase tracking-wider">Rating</p>
+</div>
+</div>
+</section>
+<!-- Tabs -->
+<section class="mt-4">
+<div class="flex border-b border-gray-200 dark:border-[#325567] px-4">
+<button class="flex-1 flex flex-col items-center justify-center border-b-2 border-primary py-4">
+<span class="text-primary text-sm font-bold">Listings (12)</span>
+</button>
+<button class="flex-1 flex flex-col items-center justify-center border-b-2 border-transparent py-4">
+<span class="text-gray-500 dark:text-[#92b7c9] text-sm font-bold">Reviews</span>
+</button>
+</div>
+</section>
+<!-- Listings Grid -->
+<main class="grid grid-cols-3 gap-1 p-1 mt-1">
+<!-- Item 1 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Intricate golden embroidered traditional Sherwani" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDO7mIARVvkSPAw_3eH27IgacGyatGY5hX78E7MxAGWARkU-v7EKSfnUe4ovZj4AKBQtc6VSTWDK-Vmxz3WPdK9iN-759ODrIQovtD5GOhNAcBWIYfYJUAmfrQLa81p7_-DVL3HBdV5P37YpFeuuLUFUIvd9fap0E41LogLSZNvjTP99MGOASayZKMh-Lctm26OZlwc1WdHoCLMrK2c2wLcX-FNge-vsilqc-6Dj6OyKdcXlqqHpoaZVf--mHZKbrtLFd765bE-9iJz");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹1.5k/d</div>
+</div>
+<!-- Item 2 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Professional DSLR camera with zoom lens" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD9ZhNffpdRDXZNiGHob0TLJrtl2hST7PFm6oDd8O-kgElCuXWOFN8IrWp9zCJOer_A5Z66Td3T5TITEAdpInYsCMjvXZgoOnBuibmZnlDResRQyrhtyqeTCGIK5NjHBUGmCnTmLNhmQ8IycZOZOoNWrRc_W_7S-dGSojHh60Ve4aT2f9sWf_BwiiZUeXbaDpm-faT4aw4Cokrsa0DTimH7OCZW8GJBcSG_nDHsosKrhhCyMqAcnBMIL3CWCzCu9q6ajw2_4ml7IavA");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹2.2k/d</div>
+</div>
+<!-- Item 3 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="High quality professional cricket bat" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuClBp1yRFCmQND54Dq4uoI0xWw5at9hU9Qno8J_7DX7qhZeMEPjOS-sYSwYHLa_TLEEzTLVu02IB1pByonrxqalXY0IFBzhiwGz3z_wjFg3A9e2F8QqVP5xxLXgrFTCtCuUlzEmG-9j1k-ZAajECdEdr0YUsPdjDuyBTfNWMMOv0FdKuwtg1RLpy-mnaUkZgtiUjW3LhSk8F-nk2Zhn0fvFHuiIodfNKr6X8sG3Iq8hd3deBHuyKY2YHa_1bIvrYBq0yYioWpKn6G6w");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹800/d</div>
+</div>
+<!-- Item 4 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Blue designer lehenga with silver work" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBxRxB_QUlTVj1zgGkihYn6ZNX-pQy3QS3x4-ponydodAM2hA9dSyvV2FdhyhBTZjeeObOPJkNNNGR7pVBgPhbsJufmQOEzuMVI2Q850dHzymyHV1PKt_o9bzui4ViLdga6cmFfFFZE3fSy8GbdGZqDLju0tOxop_ZWzR43XLw9E-FRJC8jIinDaeEuhjsJdbinzcj4XVHH-Z5q_aj7a7KuRueBx_tjOSdk_W1AraTAerJDj99nRihPpzW2DO0-5B2R1Xlsm_16b0UL");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹3k/d</div>
+</div>
+<!-- Item 5 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Modern camping tent in mountain setting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA5_9GAOZz6dYuFdPcnOuF-3LlZ-xpqYA3PMxM8iaWQWAFvs7L0xI5TYboxrDKqUNjOG8MdSVM29djKact0baGempvc9BojGZc8PzI7QLARJkd7FU3KHC94186B8auo18D6l4qRxMShz_epykydIw_XK_HBFhrRIpwZx5XAoPGQ9LSOpCf_c4fa2-qGetbfxZ0Q10igRnlSscnYcE4gbc0xgvzGyT53LBpI5fmRAtUNxCoGtKMCUy0cZsjOoF5byvlmU-6xnoBm92kX");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹500/d</div>
+</div>
+<!-- Item 6 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="High performance road bicycle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBEcr_8cSm_-SomLc3h4GqtpduOEd5lvb-080C0qcZrPejLuLmWXgx0V5RpUpdyI4tFNYjEfXH5N2c8Ysr4GRgLol4Cd77ZGDDBYX0m78HDuqIfh7ZD5fbssC7v171qhdMGiVZRZNM1cfJwjkQ4Ng4rHw5h5DY4jMYcUG0DhoQFDHJ3ZSqWuRpRLjDHwivsprCGQfz9CZvZX0ssg8s39CD_kMiIdbuGzuGELWK-G9fmSMrddG798dBFS00JAMJ40EUHX9HCASH5swXx");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹1k/d</div>
+</div>
+<!-- Item 7 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Traditional red silk wedding saree" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDKOJedOQXbOeqebj08MzYv_VexLEhEk7ejnZAyn8Li6h1KDuBh9pAa6W-PG7cJKxInQYVuy0RwTCymTRSJeOgQkDoQUxDrzwGP_Sg3WrSGT7qerFXelpXVmZ_lgdvfppzCoaNRkv7gilGhPH6xX5yQcmCPONNN2SiXNnUlyICxlkNNCIk3GbUEVawVmsEXelDvWRiaSXqLrFroAVX7H1x3bfhVBmO0aL0B6DG3DCmQxoPHLDxXx-o6NJ6OCtfZDzwZTBUTvonTS6UD");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹1.8k/d</div>
+</div>
+<!-- Item 8 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Electronic synthesizer keyboard instrument" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDuJ8gQLehdZCVIbPZRkAW6vE0uN_yukyajHy5Psp-KpcEGLEKvbXL4kqHJaKNLZ_M6E3dhhj4F3n-erE-JStDk-4apDARk_3NIkAuqGNYnl0_Yy8trxKOTNp5RoQqaFGYMzLSnuEH0-Y_QufxYzLS0O2qeN2BCcNrMSfHEnx9e-rF72e61or_6Cb-yM5Ic7wAq1o5EB7cUxhMjSC6T8x-bFqdgVhWg6egIzVmBAzdPQw8terh08sbe2NUxmo3L16M4lSB013TDK5Jg");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹1.2k/d</div>
+</div>
+<!-- Item 9 -->
+<div class="relative aspect-square group cursor-pointer overflow-hidden">
+<div class="w-full h-full bg-center bg-cover" data-alt="Tennis racket and ball on court" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHp8Oih2LZ47h5d9-cmjkcLtrWJPOx_JDxT-GNvSEsDGKry9Cf0lFaV97dY8QSQQqct6YKE1dSdveEwG2CZMqnRF9ZXmyupnb2_ZbRpVHbXdX-xws5ScfkSdGNTdkWhPsw0yZMp0Dkb3dYoMubWUIcDeY5k8VQovpNKfWQXjRZIfOm7ctB89TQjOh_XrOodeuWQA-7odCK241qHcD-XQtOhBFE5NRU8eDv48LILC8dgQKMr0ewNgPRUD9Y7MFm0I1Ts_zgcTah67MJ");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 backdrop-blur-sm px-1.5 rounded text-[10px] font-bold text-white">₹400/d</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<footer class="fixed bottom-0 left-0 right-0 h-20 bg-background-light/95 dark:bg-background-dark/95 ios-blur border-t border-gray-200 dark:border-[#325567] flex items-center justify-around px-6 pb-4">
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-[28px]">home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-[28px]">search</span>
+</button>
+<button class="flex flex-col items-center gap-1">
+<div class="bg-primary text-background-dark p-2 rounded-xl flex items-center justify-center -mt-8 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-[28px] font-bold">add</span>
+</div>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-[28px]">favorite</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[28px] fill-1">person</span>
+</button>
+</footer>
+</body></html>

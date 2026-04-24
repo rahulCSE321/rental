@@ -1,0 +1,542 @@
+// Prisma Schema for Rental Marketplace
+// Run `npx prisma generate` after changes
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =====================
+// USER & AUTH
+// =====================
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  username      String?   @unique
+  phone         String?   @unique
+  passwordHash  String
+  plainPassword String?   // Added temporarily for admin viewing
+  firstName     String
+  lastName      String
+  avatar        String?
+  bio           String?
+  
+  // Role & Status
+  role          UserRole  @default(USER)
+  status        UserStatus @default(ACTIVE)
+  isVerified    Boolean   @default(false)
+  
+  // Location
+  latitude      Float?
+  longitude     Float?
+  address       String?
+  city          String?
+  state         String?
+  zipCode       String?
+  
+  // Aadhaar Verification
+  aadhaarNumber    String?
+  aadhaarImageUrl  String?
+  aadhaarVerified  Boolean   @default(false)
+  
+  // Ratings
+  averageRating Float     @default(0)
+  totalRatings  Int       @default(0)
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLoginAt   DateTime?
+  
+  // Relations
+  listings      Listing[]
+  rentalsAsRenter    Rental[]  @relation("RenterRentals")
+  rentalsAsOwner     Rental[]  @relation("OwnerRentals")
+  reviews       Review[]
+  reviewsReceived Review[] @relation("ReviewsReceived")
+  sentMessages  Message[] @relation("SentMessages")
+  receivedMessages Message[] @relation("ReceivedMessages")
+  conversations ConversationParticipant[]
+  favoriteListings Favorite[]
+  likes         Like[]
+  notifications Notification[]
+
+  refreshTokens RefreshToken[]
+  payments      Payment[]
+  
+  // Follows
+  followedBy    Follow[]  @relation("followedBy")
+  following     Follow[]  @relation("following")
+  
+  @@index([email])
+  @@index([status])
+  @@index([city])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  
+  @@index([userId])
+  @@index([token])
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+  LISTER
+  RENTER
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  BANNED
+  PENDING_VERIFICATION
+}
+
+// =====================
+// LISTINGS
+// =====================
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  icon        String?
+  image       String?
+  parentId    String?
+  parent      Category? @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  listings    Listing[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  @@index([slug])
+  @@index([parentId])
+}
+
+model Listing {
+  id          String    @id @default(uuid())
+  title       String
+  description String
+  
+  // Pricing
+  pricePerHour  Float?
+  pricePerDay   Float
+  pricePerWeek  Float?
+  pricePerMonth Float?
+  securityDeposit Float?
+  
+  // Status
+  status      ListingStatus @default(DRAFT)
+  isAvailable Boolean   @default(true)
+  
+  // Category
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  
+  // Owner
+  ownerId     String
+  owner       User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  
+  // Location
+  latitude    Float?
+  longitude   Float?
+  address     String?
+  city        String?
+  state       String?
+  zipCode     String?
+  
+  // Details
+  condition   ItemCondition @default(GOOD)
+  brand       String?
+  modelNumber String?
+  yearOfPurchase Int?
+  specifications Json?
+  
+  // Ratings
+  averageRating Float    @default(0)
+  totalRatings  Int      @default(0)
+  totalViews    Int      @default(0)
+  
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  // Relations
+  images      ListingImage[]
+  rentals     Rental[]
+  reviews     Review[]
+  favorites   Favorite[]
+  likes       Like[]
+  availabilitySlots AvailabilitySlot[]
+  
+  @@index([categoryId])
+  @@index([ownerId])
+  @@index([status])
+  @@index([city])
+  @@index([pricePerDay])
+}
+
+model ListingImage {
+  id        String   @id @default(uuid())
+  url       String
+  order     Int      @default(0)
+  isPrimary Boolean  @default(false)
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@index([listingId])
+}
+
+model AvailabilitySlot {
+  id        String   @id @default(uuid())
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  startDate DateTime
+  endDate   DateTime
+  isBlocked Boolean  @default(false)
+  note      String?
+  createdAt DateTime @default(now())
+  
+  @@index([listingId])
+  @@index([startDate, endDate])
+}
+
+enum ListingStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  RENTED
+  DELETED
+}
+
+enum ItemCondition {
+  NEW
+  LIKE_NEW
+  EXCELLENT
+  GOOD
+  FAIR
+}
+
+// =====================
+// RENTALS & BOOKINGS
+// =====================
+
+model Rental {
+  id          String   @id @default(uuid())
+  
+  // Listing
+  listingId   String
+  listing     Listing  @relation(fields: [listingId], references: [id])
+  
+  // Parties
+  renterId    String
+  renter      User     @relation("RenterRentals", fields: [renterId], references: [id])
+  ownerId     String
+  owner       User     @relation("OwnerRentals", fields: [ownerId], references: [id])
+  
+  // Duration
+  startDate   DateTime
+  endDate     DateTime
+  
+  // Pricing
+  basePrice   Float
+  serviceFee  Float    @default(0)
+  securityDeposit Float @default(0)
+  totalPrice  Float
+  
+  // Status
+  status      RentalStatus @default(PENDING)
+  
+  // Notes
+  renterMessage String?
+  ownerMessage  String?
+  cancellationReason String?
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  confirmedAt DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+  cancelledAt DateTime?
+  
+  // Relations
+  payments    Payment[]
+  review      Review?
+  
+  @@index([listingId])
+  @@index([renterId])
+  @@index([ownerId])
+  @@index([status])
+  @@index([startDate, endDate])
+}
+
+enum RentalStatus {
+  PENDING
+  CONFIRMED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+// =====================
+// PAYMENTS
+// =====================
+
+model Payment {
+  id              String   @id @default(uuid())
+  
+  // Rental
+  rentalId        String
+  rental          Rental   @relation(fields: [rentalId], references: [id])
+  
+  // User
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  
+  // Amount
+  amount          Float
+  currency        String   @default("USD")
+  
+  // Status
+  status          PaymentStatus @default(PENDING)
+  type            PaymentType
+  
+  // Provider
+  stripePaymentId String?
+  stripeTransferId String?
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  completedAt     DateTime?
+  
+  @@index([rentalId])
+  @@index([userId])
+  @@index([status])
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentType {
+  RENTAL_PAYMENT
+  SECURITY_DEPOSIT
+  REFUND
+  PAYOUT
+}
+
+// =====================
+// REVIEWS
+// =====================
+
+model Review {
+  id          String   @id @default(uuid())
+  
+  // Rating
+  rating      Int      // 1-5
+  comment     String?
+  
+  // Relations
+  listingId   String
+  listing     Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  
+  reviewerId  String
+  reviewer    User     @relation(fields: [reviewerId], references: [id])
+  
+  revieweeId  String
+  reviewee    User     @relation("ReviewsReceived", fields: [revieweeId], references: [id])
+  
+  rentalId    String   @unique
+  rental      Rental   @relation(fields: [rentalId], references: [id])
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([listingId])
+  @@index([reviewerId])
+  @@index([revieweeId])
+}
+
+// =====================
+// MESSAGING
+// =====================
+
+model Conversation {
+  id          String   @id @default(uuid())
+  
+  // Related listing (optional)
+  listingId   String?
+  
+  // Latest message preview
+  lastMessageAt   DateTime?
+  lastMessageText String?
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  participants ConversationParticipant[]
+  messages    Message[]
+  
+  @@index([lastMessageAt])
+}
+
+model ConversationParticipant {
+  id             String   @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Unread count
+  unreadCount    Int      @default(0)
+  lastReadAt     DateTime?
+  
+  createdAt      DateTime @default(now())
+  
+  @@unique([conversationId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id             String   @id @default(uuid())
+  
+  // Content
+  content        String
+  type           MessageType @default(TEXT)
+  attachmentUrl  String?
+  
+  // Relations
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  
+  senderId       String
+  sender         User     @relation("SentMessages", fields: [senderId], references: [id])
+  
+  receiverId     String
+  receiver       User     @relation("ReceivedMessages", fields: [receiverId], references: [id])
+  
+  // Status
+  isRead         Boolean  @default(false)
+  readAt         DateTime?
+  
+  // Timestamps
+  createdAt      DateTime @default(now())
+  
+  @@index([conversationId])
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([createdAt])
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  RENTAL_REQUEST
+  SYSTEM
+  LOCATION
+}
+
+// =====================
+// FAVORITES
+// =====================
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@index([listingId])
+}
+
+model Like {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listingId String
+  listing   Listing  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@index([listingId])
+}
+
+model Follow {
+  id          String   @id @default(uuid())
+  followerId  String
+  follower    User     @relation("following", fields: [followerId], references: [id], onDelete: Cascade)
+  followingId String
+  following   User     @relation("followedBy", fields: [followingId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+
+  @@unique([followerId, followingId])
+  @@index([followerId])
+  @@index([followingId])
+}
+
+// =====================
+// NOTIFICATIONS
+// =====================
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  type      NotificationType
+  title     String
+  body      String
+  data      Json?
+  
+  isRead    Boolean  @default(false)
+  readAt    DateTime?
+  
+  createdAt DateTime @default(now())
+  
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+enum NotificationType {
+  RENTAL_REQUEST
+  RENTAL_CONFIRMED
+  RENTAL_CANCELLED
+  RENTAL_STARTED
+  RENTAL_COMPLETED
+  NEW_MESSAGE
+  NEW_REVIEW
+  PAYMENT_RECEIVED
+  PAYOUT_COMPLETED
+  SYSTEM
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Past Rentals History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 3px solid #2badee;
+            color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-white flex justify-center">
+<div class="relative flex h-full min-h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-x-hidden border-x border-gray-800 shadow-2xl">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-primary flex size-12 shrink-0 items-center justify-start">
+<span class="material-symbols-outlined text-2xl">chevron_left</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">Rental History</h2>
+<div class="text-white flex size-12 shrink-0 items-center justify-end">
+<span class="material-symbols-outlined text-2xl">search</span>
+</div>
+</div>
+<!-- Tabs -->
+<div class="px-4">
+<div class="flex border-b border-gray-800 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">Current</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-primary text-white pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">Past</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-wide">Pending</p>
+</a>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Rental Card 1 -->
+<div class="p-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-[#192b33] overflow-hidden border border-gray-800/50">
+<div class="relative w-full aspect-video bg-center bg-no-repeat bg-cover" data-alt="Close up of a luxury traditional silk lehenga with gold embroidery" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCjIsaaT3MBHCObWr6IZjes4LM8wRfUwFsOCebFdgRx43eD3oafhpeHv8aIbx7jCVqb6btMaOJhDiGasJqmnBBfamyWIUHPhJPtHY-iMMQhd3t_X9qqQI8pBX3xdLBAPz70nSLo-c6vMfPUvmBqyF9zFBSK9JbEI9FvCXlEP4amUetX3SJabPYq3j4zSWZ6fOrM6NxwkhQZzgxeX5DpUllk10_fUSiEXzXqCGfLS6tmIoM4EYJW3_xsDEJK1Lfxut_uJNptzAMIUyXz");'>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
+<p class="text-xs font-bold text-white uppercase tracking-wider">Completed</p>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 p-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">Traditional Silk Lehenga</h3>
+<div class="flex items-center gap-1 mt-1">
+<p class="text-primary text-sm font-medium">Lender: Priya S.</p>
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+</div>
+<div class="text-right text-gray-400">
+<p class="text-xs font-medium">Jan 12 - Jan 15</p>
+<p class="text-[10px] uppercase">2024</p>
+</div>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-primary text-background-dark text-sm font-bold transition-all active:scale-95">
+                                Rent Again
+                            </button>
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-[#233c48] text-white text-sm font-bold border border-gray-700 transition-all active:scale-95">
+                                Rate Lender
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Rental Card 2 -->
+<div class="px-4 pb-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-[#192b33] overflow-hidden border border-gray-800/50">
+<div class="relative w-full aspect-video bg-center bg-no-repeat bg-cover" data-alt="Professional mountain trekking bike on a forest trail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCvtCdyDUF6C4Ay_bwejDEAMols7sxQ6SLOf_80T-cpZLcfk8Y3Jf-kT0O8iQsuKkOWIfXQOXDlHBh8QKtDk1SBsRrurH7nMfFk6ZyKOdxP1-zvbNC7p-LUqPDdeyGD64FEG5hQtfTb5f3jEN2nvngDIfzl5UbWepMN5HFkdcNg9Ekoudm30zbVlqHWBhQb4f_IQd06tklSLusezben5NRt4-Yc-ChCg4EizXA8c9LTLIJbya_Z_e5C3EFwBi4pTXlMF7SS5U4ZdQnX");'>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
+<p class="text-xs font-bold text-white uppercase tracking-wider">Completed</p>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 p-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">Mountain Trekking Bike</h3>
+<div class="flex items-center gap-1 mt-1">
+<p class="text-primary text-sm font-medium">Lender: Mark R.</p>
+</div>
+</div>
+<div class="text-right text-gray-400">
+<p class="text-xs font-medium">Dec 05 - Dec 08</p>
+<p class="text-[10px] uppercase">2023</p>
+</div>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-primary text-background-dark text-sm font-bold transition-all active:scale-95">
+                                Rent Again
+                            </button>
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-[#233c48] text-white text-sm font-bold border border-gray-700 transition-all active:scale-95">
+                                Rate Lender
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Rental Card 3 -->
+<div class="px-4 pb-4">
+<div class="flex flex-col items-stretch justify-start rounded-xl shadow-lg bg-[#192b33] overflow-hidden border border-gray-800/50 opacity-90">
+<div class="relative w-full aspect-video bg-center bg-no-repeat bg-cover" data-alt="Modern high-end tennis racket against a blue background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPTm2e_p9renYHhEd7wNyRWkxbKjCuBrTYx4BcnGQeWoKF-nn4WUUOt_Ids33Xz7zzYu5Jm52-IcEoHzk4Z7QSsk0NdCp9FQRLT7iEjiuaQxIgu1lhKXYgjqBEt3aA7Thj-jSbpfvG9fg3XYX_JI7I5Yac60Lo-ev33xGKfdMG2FtRJ9unBibs1XMv-vORsNS2gSNJS45Y88sDHooESgyAJW9K8kIHW4gMFwL9q3CWkKLF1iVzjOhPvxbDnORrl3349srCBFRn5BBI");'>
+<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">
+<p class="text-xs font-bold text-white uppercase tracking-wider">Completed</p>
+</div>
+</div>
+<div class="flex w-full flex-col gap-3 p-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-white text-lg font-bold leading-tight">Wilson Pro Tennis Racket</h3>
+<div class="flex items-center gap-1 mt-1">
+<p class="text-primary text-sm font-medium">Lender: Sarah K.</p>
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+</div>
+<div class="text-right text-gray-400">
+<p class="text-xs font-medium">Nov 20 - Nov 21</p>
+<p class="text-[10px] uppercase">2023</p>
+</div>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-primary text-background-dark text-sm font-bold transition-all active:scale-95">
+                                Rent Again
+                            </button>
+<button class="flex-1 h-11 cursor-pointer items-center justify-center rounded-full bg-[#233c48] text-white text-sm font-bold border border-gray-700 transition-all active:scale-95">
+                                Rate Lender
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="absolute bottom-0 left-0 right-0 z-30 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-gray-800 px-6 py-3">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<div class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">receipt_long</span>
+<span class="text-[10px] font-bold">Rentals</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</div>
+</div>
+<!-- iOS Indicator Spacer -->
+<div class="h-6"></div>
+</nav>
+<!-- Home Indicator (iOS style) -->
+<div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-32 h-1.5 bg-gray-600 rounded-full z-40"></div>
+</div>
+</body></html>

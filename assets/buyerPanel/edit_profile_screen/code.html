@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Profile - Rental Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-gray-200 dark:border-gray-800">
+<button class="text-gray-600 dark:text-gray-400 font-medium">Cancel</button>
+<h1 class="text-lg font-bold text-gray-900 dark:text-white">Edit Profile</h1>
+<button class="text-primary font-bold text-lg">Save</button>
+</header>
+<main class="max-w-md mx-auto pb-12">
+<!-- Profile Header Section -->
+<div class="flex flex-col items-center py-8 gap-4">
+<div class="relative group">
+<div class="size-32 rounded-full overflow-hidden border-2 border-primary/20 bg-gray-200 dark:bg-gray-800">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbYD1Dp7IWULLdHNzwVbgS20PhbvBXFeMsgjlooQAw5MyDtVbNPR2FyAIduBU0Fc_sPSVGGixG86WC5586nCFbMOUylsiInN7yqoNSWc6RPr0LnOSnZ8M0jcUVbPzHGC-7KQsmFLIenxgtvFnJdrogzxo2JBOHJNYdhtih71QunLFN7aTvPC2xIwjuBge_nCi_6fED2ozV6dx0oF7kFBllqQijxzfMqyXnC3sR1_elyEVzV8DvLKx38x_woQ9S6gRbvE4sX91X0PM6"/>
+</div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/30 rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-white text-3xl">photo_camera</span>
+</div>
+</div>
+<button class="text-primary font-semibold text-sm hover:underline">Change Profile Photo</button>
+</div>
+<!-- Input Fields Section -->
+<div class="px-4 space-y-1">
+<p class="px-1 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Public Information</p>
+<!-- Name Field -->
+<div class="flex flex-col gap-1 pb-4">
+<label class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">Name</label>
+<div class="bg-gray-100 dark:bg-[#1a2b34] rounded-xl flex items-center px-4">
+<input class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white py-4 px-0" placeholder="Your name" type="text" value="Alex Rivera"/>
+</div>
+</div>
+<!-- Username Field -->
+<div class="flex flex-col gap-1 pb-4">
+<label class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">Username</label>
+<div class="bg-gray-100 dark:bg-[#1a2b34] rounded-xl flex items-center px-4">
+<span class="text-gray-400 mr-1">@</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white py-4 px-0" placeholder="username" type="text" value="arivera_rentals"/>
+</div>
+</div>
+<!-- Website Field -->
+<div class="flex flex-col gap-1 pb-4">
+<label class="px-1 text-sm font-medium text-gray-700 dark:text-gray-300">Website</label>
+<div class="bg-gray-100 dark:bg-[#1a2b34] rounded-xl flex items-center px-4">
+<span class="material-symbols-outlined text-gray-400 mr-2 text-sm">link</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white py-4 px-0" placeholder="yourwebsite.com" type="url" value="www.alexrentals.com"/>
+</div>
+</div>
+<!-- Bio Field -->
+<div class="flex flex-col gap-1 pb-6">
+<div class="flex justify-between items-center px-1">
+<label class="text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
+<span class="text-[10px] text-gray-500">62 / 150</span>
+</div>
+<div class="bg-gray-100 dark:bg-[#1a2b34] rounded-xl px-4 py-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-gray-900 dark:text-white min-h-[100px] resize-none p-0 leading-relaxed" placeholder="Tell us about the items you rent...">Renting out high-quality ski gear and traditional tuxedos in NYC. ⛷️</textarea>
+</div>
+</div>
+<!-- Verification Section -->
+<div class="pt-4 border-t border-gray-200 dark:border-gray-800">
+<p class="px-1 text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">Verification &amp; Security</p>
+<div class="space-y-3">
+<!-- ID Verification Status -->
+<div class="flex items-center justify-between bg-gray-100 dark:bg-[#1a2b34] p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">badge</span>
+<div>
+<p class="text-sm font-semibold text-gray-900 dark:text-white">ID Verification</p>
+<p class="text-xs text-green-500 font-medium">Verified</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-400">check_circle</span>
+</div>
+<!-- Instagram Link -->
+<div class="flex items-center justify-between bg-gray-100 dark:bg-[#1a2b34] p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-pink-500">camera</span>
+<div>
+<p class="text-sm font-semibold text-gray-900 dark:text-white">Instagram</p>
+<p class="text-xs text-gray-500">@alex_riv_nyc</p>
+</div>
+</div>
+<button class="text-xs font-bold text-gray-400 uppercase">Unlink</button>
+</div>
+<!-- Facebook Link -->
+<div class="flex items-center justify-between bg-gray-100 dark:bg-[#1a2b34] p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-blue-600">social_leaderboard</span>
+<div>
+<p class="text-sm font-semibold text-gray-900 dark:text-white">Facebook</p>
+<p class="text-xs text-gray-500">Not connected</p>
+</div>
+</div>
+<button class="text-xs font-bold text-primary uppercase">Link</button>
+</div>
+</div>
+</div>
+<!-- Private Info Footer -->
+<div class="mt-8 text-center">
+<button class="text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+                    Personal Information Settings
+                </button>
+<p class="text-[11px] text-gray-500 dark:text-gray-500 mt-2 px-6">
+                    This information is kept private and not shared on your public profile.
+                </p>
+</div>
+</div>
+</main>
+<!-- Optional Bottom Padding for iPhone Home Indicator -->
+<div class="h-8"></div>
+</body></html>

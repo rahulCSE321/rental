@@ -1,0 +1,9 @@
+{
+  "name": "RentalMarketplace",
+  "description": "A peer-to-peer rental marketplace mobile application featuring discovery feeds, user profiles, item details, and a multi-step listing creation flow.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

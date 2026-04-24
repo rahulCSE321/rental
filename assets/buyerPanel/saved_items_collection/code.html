@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Saved Items Collection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .glass-effect {
+            background: rgba(16, 28, 34, 0.6);
+            backdrop-filter: blur(8px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex justify-center">
+<div class="relative flex min-h-screen w-full max-w-[430px] flex-col bg-background-light dark:bg-background-dark overflow-x-hidden border-x border-slate-200 dark:border-slate-800">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-extrabold leading-tight tracking-[-0.015em] flex-1 text-center">Saved</h2>
+<div class="flex w-12 items-center justify-end">
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined text-2xl">add</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="pb-1">
+<div class="flex border-b border-slate-200 dark:border-slate-800 px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-slate-900 dark:text-white pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">All Items</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Collections</p>
+</a>
+</div>
+</div>
+</div>
+<!-- StoryCarousel (Collections Shortcuts) -->
+<div class="flex w-full overflow-x-auto hide-scrollbar px-4 py-6">
+<div class="flex min-h-min flex-row items-start justify-start gap-5">
+<div class="flex flex-1 flex-col justify-center gap-2 w-20 text-center group cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-primary p-0.5" data-alt="Wedding dress collection thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBd9HoXsN5cYPBvPZKTUH_7HjnS9kpmRStQuZFBrK4A-nbjuLzFMZf08oC2tEE1-tF7il8JHDxarTxdsuzK-MimRV1QLW0jeYFpddybqVD0jRZUUjY1KJ41t0HP2pZd8PC0OGWltSmry5UW9FzYD-qaBs0m7eAvbq-vy7sOtRxz53vzWFMnliJVL9Aim8rC-rM0ezxjCJUKHN3BL-cim8T15NaJ64Fvs3fn0lHqbPk7d_JOBifEFBzD7ONs0NqSj5S1qG2eYmCmYzT7");'></div>
+<p class="text-slate-900 dark:text-white text-[13px] font-semibold leading-normal truncate">Wedding</p>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-2 w-20 text-center group cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-transparent group-hover:border-slate-300 transition-all" data-alt="Sports gear collection thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCeX4Nqcfl2jUehkThWu6c8psIgA7iZqTCJM_D5eP6_PyeciWLEr_Tct4EHLG2kvhklsZ3yd_N0LX5Ucf5dhTBsY9fDyCB2-T7IRC7AKbZKAghUhbijzPB0VIetFOsOXQC96NIv4AvXKoUFd0IO4W8JGGv85rM-Zxt7Z67Ktmhln_hPdiXSUMsuDQDp8lBewQ13amdQ0q7cUa52IXn7WN04ZTE5fUB5-khG4st1AE57jSJ7UXlm8ODBmKqnjXlFQJg20rLLulXNahpP");'></div>
+<p class="text-slate-900 dark:text-white text-[13px] font-medium leading-normal truncate">Sports</p>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-2 w-20 text-center group cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-transparent group-hover:border-slate-300 transition-all" data-alt="Professional camera equipment thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAdO43J5BkieRGC_ZYennMmDHAi_NP0wNnVRB1SIyEVmp2oZU7R3YUG0RG8QNbcyEmnuVRSn-ciyT1DvJWvbaNvJT9kvnjLND1JATAVBrm09eb8vOss72riYEKZOXQarNYv4cJTRTdrLcHvTNftx4D8G6tQeioP4cT2adv0oVY4QMmhBlwMz52lZoZs7iMXl9-GxmrMHGfRQADcmEVHUje1Mte9S2O4lqIWWgqkluPYgeEbPJhmvz6vfTuVmchJnkS2hxvyV53Sg_Xc");'></div>
+<p class="text-slate-900 dark:text-white text-[13px] font-medium leading-normal truncate">Camera</p>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-2 w-20 text-center group cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-transparent group-hover:border-slate-300 transition-all" data-alt="Outdoor camping gear thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD4JhNfA0gaVOzcrEh7P_-4I0klLSmCm3KdF6QdRy7NkIvjbv7y7qm9H6bLMDJIyu_65q5PUwQtUYoT7HbxyphZHSbd7eRa75X-pqP2-PqocMr1e_4kndHkZQu3XPLaVRnsg8ye1oeU7qtQnvqwKwR4LhjBAUBJlZnitsuUaUYzatyDi2C1sMhB9vS2l2AlrJbAObKTCmdHySoOkghP9ENFyuYCPTfZORtSWglUuMZ2SW6ezipZlcloBK2UHsVsL4s3PmpgOSb17nLc");'></div>
+<p class="text-slate-900 dark:text-white text-[13px] font-medium leading-normal truncate">Outdoor</p>
+</div>
+<div class="flex flex-1 flex-col justify-center gap-2 w-20 text-center group cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-full border-2 border-transparent group-hover:border-slate-300 transition-all" data-alt="Traditional wear clothing thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBH5WipVBbyruh74WV7IEhwHT-vsOmNSWiJLI7lUYzdb5TkTNfv2MiI9346TBdKU49Nm0qYZv6M9crT4AeznVJyPjnzsAf9YMv5KbyNsJzRRTr2KNZJMes1BHojYoD2BC__HqcN5QdJLf7Qe5oCk28rGOINOWBi5YdbTroqIILJKM_rxcK9oVMRsngadL3-1Cdt8Dy_05RbWunjHsXt0CO16w8qa_XUi3ulIt-Mq8uAJlmc6g5khTUFb88l4zZSZu8hvsbREm7qDaDd");'></div>
+<p class="text-slate-900 dark:text-white text-[13px] font-medium leading-normal truncate">Traditional</p>
+</div>
+</div>
+</div>
+<!-- ImageGrid (Saved Items) -->
+<div class="grid grid-cols-2 gap-3 p-4 pb-32">
+<!-- Item Card 1 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Traditional wedding dress display" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFQKqS0mT2Dbhwsf21WlvkmXAuF2aVZnJJRJmGzTBQDRXYgJrKgVS9LYIs-tgZtq_FpbWwTNOQfBYqk4i63ieLIeUr6NHc1krRzjJd_Gs7RM3FGMC1EEeoWFl6Y_Bdy8EPeXqEhOegO7ZyP9i0EaBmvBInhYiMn-9q2LKKqQeEBo_hoMejEujgQAyVAUMFAQ_WH9gdHwPC7KYaDf1hkvA9QEwa12EGfQy4RCUmDM1Egcr778jfiyJRGoYk1LjOch4S1Ldou2XEMKmt");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$45/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Item Card 2 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Professional camera kit with lens" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBLU9mcZh8XYYdhKUbKpFx9tCXZEu1yk7Cfs20D66yzx48reMnYnYVxMVz5PJ8NtSitoBXahG9CqHkPkx-6r6uRVmu6jaXuAEi3p--2s_aUEr2MLeQ6vO6UxFVNhp_odNGZeCYXK164fSor-ww1Gi_qKbJpS8RruY89xd6WRszts7cAAWzBuplEkNnAutjuejea_gaBRq2SIYOE5NEUJjbNOY9r1ypTSvj4nQ1k-qwwpNe4rJcPjLQpzN5Bk0P6k9FUKQrX8kLEH8ey");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$120/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Item Card 3 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Mountain bike for rental" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbDXt6ernNwZmlEMmGK3AiJ-nzfS2f6tlpXQuy8TgBEFcG9zmZ5xi-O5ZxmC2GYxK1JYUxf3iOC0Ut3BNEQKMUUDStVJfyC2ud66PQY0ZMVDNhsJRvBLL7seGvJ6se80f3H5cWlgr6-feDklUPe39KJWEvJtx1wqiVj8_6f56nFOnK8bprfS1t3wgTrEDOAp3IaGYstYMFpXSIcSlM2-4RJBNYy13mbX992jx4QS7mw2GSncRj_RpujSqziQ_UvV2MsgCQSoscrRQM");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$35/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Item Card 4 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Modern camping tent set up" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfdwGlaJY6Q5ua3O4MWZ4HUdvMee-HCEBIrvVX3hjzl6nDl5syDVGpcAHs2xSn3cUX3jdSFt3jGUWr4Z7JlOtOuNUsV8b4tSUQ5kVeaQldjOt2HfLWbNUy8HrHS6pA5fz-_VRkFL6-jK4mUBh0SHC6DBcRXUcaqmw630PuNkZ_EAW8lnjN2v_fsViijL5L2IxNpP53JG1RCDexoD6f_htOLfKnAZ9cm12LBxDxjpsA3-8IneyFiRDgS9-7JGSzwEisQYX_BrvQm94c");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$60/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Item Card 5 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Hiking boots and gear" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC8mUDX3EbP1KF-SUHDMO5XF4ULdcJn0NimJ4MePdQuWjyAPy6uyuswGE_9wI2S3awH17SlrM3knV3IKAs8wluKU-KMYqEQoVexBoRDLRGXbcjX1sCqC2CedhpCYyj9KAKFCqMcn9fljjpr6Ri__SjK3oOPaBZOzTUrXCFfqbESSgunOymJmP-6no5sVFC34J7-fr3ipBhsUJiLTOxktnKlhI0buwFRJeVKKgOIiTl4PPj_1aTjUkNeKlUgGXMMZJfoEz_n_gLtnkBE");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$25/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Item Card 6 -->
+<div class="relative group aspect-[3/4] overflow-hidden rounded-xl bg-slate-200 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Luxury traditional saree garment" style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDkidpdQEtoAfrapKJ7CVrcWE82lZjtONTZaViAqpOjYq1par_pYSMcJ0ISJc1Co_57IVqdGP3WV1bsVvGrYCoU9OkU8NrGG0MVc7dByLCylDf6_L00aJt5atncR2QyqAP4t2XCydrgG6drsJ5WSeacIoBBFKHVn5bRzmfcWYq02UByY1SJj5bSLZvwIaELfnUZ8wlxZNfNg-aEhLdeM6bJ0N4oVxVSsQxY8CZioRF2mt6Qblv1PuovVTj-m1A2mXHb0ilusu-yNRdc");'></div>
+<button class="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full glass-effect text-primary">
+<span class="material-symbols-outlined text-xl font-variation-fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+<div class="glass-effect px-2 py-1 rounded-lg">
+<p class="text-white text-xs font-bold leading-tight">$85/day</p>
+</div>
+<button class="size-9 flex items-center justify-center rounded-full bg-primary text-background-dark shadow-lg">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+</button>
+</div>
+</div>
+</div>
+<!-- FAB (Rent All Button) -->
+<div class="fixed bottom-24 right-4 z-30">
+<button class="flex items-center justify-center overflow-hidden rounded-full h-14 px-6 bg-primary text-background-dark shadow-2xl gap-2 font-extrabold text-sm uppercase tracking-wider transition-transform active:scale-95">
+<span class="material-symbols-outlined text-2xl">receipt_long</span>
+<span class="truncate">Book Selection</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 z-40 w-full max-w-[430px] bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 px-6 py-4">
+<div class="flex items-center justify-between">
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Explore</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold">Search</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined font-variation-fill-1">bookmark</span>
+<span class="text-[10px] font-bold">Saved</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-bold">Inbox</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

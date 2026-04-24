@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Individual Chat Interface</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display">
+<!-- Sticky Top App Bar -->
+<div class="fixed top-0 left-0 right-0 z-50 bg-background-light dark:bg-background-dark border-b border-white/10">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center p-1 rounded-full hover:bg-white/10">
+<span class="material-symbols-outlined text-white">arrow_back_ios</span>
+</button>
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture of the lender" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCB4UFRcC2K6iPFTqzC5miv1XQ0YCGQ_dRmQ0nfgLOncuT-WnI3JEMxfgrky0LNTbcOHKbfIoH1dbrAzbFJn9rWr8YVQd-oI4zqRsmsVbg6Q7jo2WIP-qfVKdGSOEYAQ6mW8xG5L0SkUWHrm-Q37HfLfWTSzkbHV8r7c3oCvvV2xKt45l5bul_aAa7D0gixblG9wdmDsjNFOHzxwlTZg9bvvsvgbFDjFYBOQE7hglappo-ulrBMG-2yD2rCqFGfQev7Vb69yQWwTdf_");'></div>
+<div class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-background-dark rounded-full"></div>
+</div>
+<div class="flex flex-col">
+<h2 class="text-white text-base font-bold leading-tight">Arjun Singh</h2>
+<p class="text-[#92b7c9] text-xs">Online</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-white/5 p-1 pr-3 rounded-full border border-white/10">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="Thumbnail of the traditional Sherwani" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxsWKYMdVnJj1fawvhln58ZPMm6VzcCJK3wj1a7w3ZFf2KkndQzZqKG_1iGzjvjNakTITKq5S2HbevHnowVJpKtJLtlo57rwYs7DOW_jOxs6TJDOiSuE6wf7kIhWy9FiwcjR6a_80IAta3X5Cm9Da0AwHPICm8z9hl7XpRw9zcujU8Q3kHtDfz4PoY7n_aRfFv7EgChAwNCcqu8Jr8gHncBH7FY57UbcSqQ5jF8N0wWIuTNVvX1_PO6kTYJ2y0uKiQnHVVHEHfp4fG");'></div>
+<span class="text-xs font-semibold text-white">Sherwani</span>
+</div>
+</div>
+<!-- Rental Summary Card (Sub-header) -->
+<div class="px-4 py-3 bg-[#1a2c35] max-w-md mx-auto">
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#92b7c9] text-sm">calendar_today</span>
+<p class="text-[#92b7c9] text-xs font-medium">Oct 12 - Oct 15</p>
+</div>
+<p class="text-white text-sm font-bold">$120.00 Total</p>
+</div>
+<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary text-[#101c22] text-xs font-bold transition-transform active:scale-95">
+                    Confirm Booking
+                </button>
+</div>
+</div>
+</div>
+<!-- Chat Messages Container -->
+<main class="flex flex-col pt-36 pb-24 max-w-md mx-auto min-h-screen px-2">
+<!-- Date Separator -->
+<div class="flex justify-center my-6">
+<span class="text-[#92b7c9] text-[11px] font-bold uppercase tracking-widest bg-white/5 px-3 py-1 rounded-full">Today</span>
+</div>
+<!-- Message: Received -->
+<div class="flex items-end gap-2 p-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0" data-alt="Arjun Singh profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB-otWlkLi0s5DKl7nGp0ykA0CZ7k1J3iUC19USphqVW3MAMWOzfSc2WwQ-T1Z-8GavXYCruKGwl9HadFwZUd3F9py6-UgzNh8qHeyEto5sj3P_NvV78JVtzJfL2h-5qjMzg_YM4kZgA1w3XEBK20TL7L3es4kjYzdjxh10ETd0vjL16ukyF4c5k5skjYalV-a0hFAaA1R5iqFocalHA62ZbN-wt3YIXspD6oSVfySupGkZhlYrlRoa_pO2i7SunLtFx1RX_oZmf0fu");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#92b7c9] text-[11px] font-normal px-1">Arjun</p>
+<div class="text-[15px] font-normal leading-relaxed max-w-[85%] rounded-2xl rounded-bl-none px-4 py-3 bg-[#233c48] text-white">
+                    Hi! The Traditional Sherwani is available for those dates. It's freshly dry-cleaned.
+                </div>
+<p class="text-[#92b7c9] text-[10px] mt-0.5 px-1">10:42 AM</p>
+</div>
+</div>
+<!-- Message: Sent -->
+<div class="flex items-end gap-2 p-3 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-[#92b7c9] text-[11px] font-normal px-1 text-right">Me</p>
+<div class="text-[15px] font-normal leading-relaxed max-w-[85%] rounded-2xl rounded-br-none px-4 py-3 bg-primary text-[#111c22]">
+                    That's perfect. Can you confirm if there are any marks on the embroidery?
+                </div>
+<div class="flex items-center gap-1 mt-0.5 px-1">
+<p class="text-[#92b7c9] text-[10px]">10:45 AM</p>
+<span class="material-symbols-outlined text-primary text-[14px]">done_all</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0" data-alt="My profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAbDp2Qz_g7GItzUpVziO3ueK7gScUL2Ve180FPTQTfLVBAwmvB1MdCID2rCFZimo_D-1sMFISahEIh18f_kRUvVXPVnq13JOQNRNZrBUy_Zm50-ItMSOND8p_H5OWp1iF10hm52HlsGBuekFUcm8z64XwauSx1gjte90BBbhHjHVwJ75aXMt_ghkcprZqusnkGIYe9UAoRZRorJEKqQ7kDWcDIa6ut7kcnBssor1o3LNISbNWOxSbULmoE1i0oNHJfFyPR9l6hfmHt");'></div>
+</div>
+<!-- Message: Received with Image -->
+<div class="flex items-end gap-2 p-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0" data-alt="Arjun Singh profile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_TUTziEUPuT0TexwJgkCdheHlQEokQcjpqYvfuvqHFKyo_ySytWTBZK-5lXy3B9Bh7oK2GpcLwe6S9YdNAKpFn9kPqFKoiSjlAKXMpZ6iGvjbwo28TtAa4KctADhBnEEzrgUw1qkdTbLnDHdVEBwU4W7zarLqRbxjnJgekAIG1DJbNr13tAwoce8Uxft_3jgNEbzeakuqi37v4t_uzegz_LGf8hgXwfmUWEPgBoAsIaQBxDslF7ze-eAxbHBUumJuIWOI3W_ofLzp");'></div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#92b7c9] text-[11px] font-normal px-1">Arjun</p>
+<div class="flex flex-col gap-2 max-w-[85%]">
+<div class="text-[15px] font-normal leading-relaxed rounded-2xl rounded-bl-none px-4 py-3 bg-[#233c48] text-white">
+                        Not at all, here is a close-up of the front. It's in mint condition!
+                    </div>
+<div class="bg-center bg-no-repeat aspect-[4/3] bg-cover rounded-xl w-full border border-white/10" data-alt="Close up photo of Sherwani embroidery" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAJjVze7MUZTXBtmyR0pvwRWQ-N2kyTr_5n8etCdCnAIKalvJW5kqgv9B6zWSiaQT2eqQcA4HeRzP-ckwHi95gjd6uU78VUqrGiNRvPK5X1wiESc3O26Cs_iSdE6H6hMhyLkApCitc1Bx9Z2GivL9jTn5wKzLtc3xQyaUQqMC2FcG_JCpTelgtKdvHrZbockd9D2Q3TnlPjtiZFMkkCm0_8VTinhbvP33h3Xa1v-NQQbpAs5fkwtQTyVZwILrc6O91rvSSCHCYQ32PU");'></div>
+</div>
+<p class="text-[#92b7c9] text-[10px] mt-0.5 px-1">10:48 AM</p>
+</div>
+</div>
+<!-- Message: Sent -->
+<div class="flex items-end gap-2 p-3 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-[#92b7c9] text-[11px] font-normal px-1 text-right">Me</p>
+<div class="text-[15px] font-normal leading-relaxed max-w-[85%] rounded-2xl rounded-br-none px-4 py-3 bg-primary text-[#111c22]">
+                    Looks amazing. Ready to proceed!
+                </div>
+<div class="flex items-center gap-1 mt-0.5 px-1">
+<p class="text-[#92b7c9] text-[10px]">10:50 AM</p>
+<span class="material-symbols-outlined text-primary text-[14px]">done_all</span>
+</div>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0" data-alt="My profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJY01a1q0h7kGWRCrkGlZCf_HSJAmO0_OOaAxSMOmtFps4521WCMCqP3wOgwHaXO5N4Aqwn00TyUzoDt2ZS95cI1XB-Kzn81gX0Mj7xzT1T4YmxMCfTQDO9nycwd3RPPKNVMedrK0NF8GMOVnBGc50x0McEY0ZBJe2EzFJM9cHGPBrZgEmlEHQiP4TdBJ8OUZe3B7bFw_wke2ojgZFKk4zg_etok76FBk5Qt7diHA2d86ejrbzf1A2PfKatBE5l3k4Ww0-3uk1yEWF");'></div>
+</div>
+</main>
+<!-- Bottom Input Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-white/10 p-4 pb-8 max-w-md mx-auto">
+<div class="flex items-center gap-3">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/5 text-white">
+<span class="material-symbols-outlined">add</span>
+</button>
+<div class="relative flex-1">
+<input class="w-full bg-[#233c48] border-none rounded-full px-5 py-2.5 text-sm text-white focus:ring-1 focus:ring-primary placeholder:text-[#92b7c9]/60" placeholder="Type a message..." type="text"/>
+</div>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-[#111c22]">
+<span class="material-symbols-outlined font-bold">send</span>
+</button>
+</div>
+</div>
+</body></html>

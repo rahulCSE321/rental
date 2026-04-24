@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interests Selection Onboarding</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display antialiased">
+<div class="relative flex min-h-screen w-full flex-col max-w-[430px] mx-auto overflow-hidden border-x border-white/5 shadow-2xl">
+<!-- Header & Progress -->
+<header class="sticky top-0 z-20 bg-background-dark/80 backdrop-blur-md pt-6 px-4">
+<div class="flex flex-col gap-3 pb-4">
+<div class="flex justify-between items-center">
+<p class="text-white text-base font-medium leading-normal">Setup Feed</p>
+<p class="text-primary text-sm font-semibold leading-normal">Step 3 of 5</p>
+</div>
+<div class="rounded-full bg-white/10 h-1.5 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 60%;"></div>
+</div>
+</div>
+<h1 class="text-white tracking-tight text-[32px] font-bold leading-tight pt-2">What are you into?</h1>
+<p class="text-white/60 text-base font-normal leading-normal pb-4 pt-1">
+                Select at least 3 categories to help us personalize your discovery feed.
+            </p>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto custom-scrollbar px-4 pb-32">
+<div class="grid grid-cols-2 gap-3 pt-2">
+<!-- Category Card: Wedding Wear -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-2 ring-primary">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Elegant white wedding dress on mannequin" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHWC1iIveTEYdBf_-a1PzXzCG__fvw1Fcj7RH2e7i5l4stDSr8tLfDPrhS81ubaKxM94JRycZZ9ElMVlyj7GSIpVTcMd7CYo2EWPl6ZKpV_bBcbbkuE90Xu8iX_NG_2nbidAjDZs1g7hPAHJ7BXSH0XpzPZVD4P1LH_8-HYUpMaDr_Sz90jxMpCU0NdwGXJoNvDiFzteZ2LbUerVQZM22XpES_sYG8ACzRiI9-AjP9i0QFQFL6XQ6Ba-Boa7uH6VlRmDiBTy7mUTkO");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-primary flex items-center justify-center border-2 border-background-dark">
+<span class="material-symbols-outlined text-[16px] font-bold text-background-dark">check</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Wedding Wear</p>
+</div>
+</div>
+<!-- Category Card: Sports Gear -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-1 ring-white/10">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Carbon fiber racing bicycle outdoors" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuB13h-DPr4hrtfDKADIpK3eqUuDPaGM8J6xqOkVxPR25_u_QxAPDJ09fLZSWWebGGspJiMBOwJK2mfMRSiSRls0PQsUgm-I9OJ4pUFOC1J0q3Pxby2E_-RGt_LWhn6ZUiy9kg3roSpVnQAxv4hMhA4BWJhjNk-NdVpIqwcvFCO0bqcvwx6MCFzuItGp3rOVIqtFAl8xlM0picv7Uofp6MMFdRFKUYXZakk-MEZk8zKqx5M9CCfMQrII2jKogpZRntb4shlx9on7iX3H");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Sports Gear</p>
+</div>
+</div>
+<!-- Category Card: Photography -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-2 ring-primary">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Professional mirrorless camera and lens" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuChB9fho6JqT50-GbNC_lYYaN69jwjY-X4cHvVa84_CjPDtZKH01TLieNha9kecsgb6LwZ-IkhCTaaWI6nRhu2cGPqxnihWVapp1VFl7zfaBsuhv44EGx2f_dLjFWDJTBJkLRrxX_37h78PcS3I9-RkHND1OVbwDwVDmBZuX7sEl9zUB8xcW2UMtKT1ckld08ytd3WFoLJ_Pi8G6Jqbqm830L7Vpj0CDSh7yaRm9AXjfflqn8QQ8usR48MBuXnWOOTOdEHPKIMVbJ-x");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-primary flex items-center justify-center border-2 border-background-dark">
+<span class="material-symbols-outlined text-[16px] font-bold text-background-dark">check</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Photography</p>
+</div>
+</div>
+<!-- Category Card: Camping -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-1 ring-white/10">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Modern tent glowing in forest at night" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBMokHFdj-NWZUeFphdvomUgpUTpAWkqbPhTNyFFlDCOXrrSUCU_3HHyMZUQ7eKnwmmA5Ou39h6AvkilxUTQ8w7V4G8IoSEs0v8tz7D42_sv82sImftTtRV4VNXAld0xjJJX8900nqu0LLbOm5lAOiObNisKI6Bg3smNMop1JmdXR8sa4vHcfWiZUeqitzJJRqJSrkhm8b1KfTqPlHuqfjTibHOdsBvMmIUo-2CGaGrCJOJbGc-XVono3bLFiEEe87UV0D2jz9D1xKf");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Camping</p>
+</div>
+</div>
+<!-- Category Card: Luxury Cars -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-2 ring-primary">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Sleek black high-end sports car" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuC9_pZ35pAvqPMUCOhO8l15JVWWzFtrY-Zsy28n7sTEu2FVW0vf2ZgoqdEt2q1JruoSIk8YN6cYc5ebEQQezF2HxQYWrSfaIDdAwNm8Tz48-N7TdHtE9pfHpfHEfKJLJtlV0fQEeRoSm1pM9Ij8cHjBD5vFeRZGjf6ztZviV_o88-RlUoPih9WLN_-PRqT-CWoTSVZdAWALg1oWIbEruOzPnBjf_wlxRvlb7KAkRFfC8pVY2XUTfOS8e1C1EuARi4XFFRO2BUt6d4UF");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-primary flex items-center justify-center border-2 border-background-dark">
+<span class="material-symbols-outlined text-[16px] font-bold text-background-dark">check</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Luxury Cars</p>
+</div>
+</div>
+<!-- Category Card: Designer Bags -->
+<div class="group relative aspect-[3/4] rounded-xl overflow-hidden cursor-pointer ring-1 ring-white/10 opacity-70">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Luxury leather designer handbag" style='background-image: linear-gradient(0deg, rgba(16, 28, 34, 0.9) 0%, rgba(16, 28, 34, 0.2) 50%, rgba(16, 28, 34, 0) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZX4QauT8P-7ivoTbefBpTcHcpsFRXkYKcD3XDCIjt3ETG6LsOYRhtmshbDEfdr8_SZ-lj8bF1lJnzGZT7n2EZjGhLD4o9hj1YZMBN1Er4yHdB4m4NsvO8SlNQEMDTPBGLmawp7Plj27AlVediXQEczRSmKOLQaWlCZ_1BaVy7-3X_kcZhFJAZQgZnfOjnBDEOiDY0I5FSdUnoaFDvRl9V7zApKfpKzSxAUwGJoia3gPsYqQsGnhULKjJsv9IuLrPzZ77U8j0GbDV0");'>
+</div>
+<div class="absolute top-3 right-3 h-6 w-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border-2 border-white/30">
+</div>
+<div class="absolute bottom-4 left-4 right-4">
+<p class="text-white text-lg font-bold leading-tight">Designer Bags</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Footer -->
+<div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-background-dark via-background-dark/95 to-transparent pb-8 pt-10 px-4 z-30">
+<button class="w-full flex h-14 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-primary text-background-dark text-lg font-bold leading-normal tracking-wide transition-all active:scale-[0.98] shadow-[0_8px_20px_-4px_rgba(43,173,238,0.4)]">
+<span class="truncate">Continue</span>
+<span class="material-symbols-outlined ml-2 font-bold">arrow_forward</span>
+</button>
+<p class="text-center text-white/40 text-sm mt-4 font-medium uppercase tracking-[0.1em]">3 categories selected</p>
+</div>
+<!-- iOS Home Indicator Overlay (Visual purely) -->
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/20 rounded-full z-40"></div>
+</div>
+</body></html>

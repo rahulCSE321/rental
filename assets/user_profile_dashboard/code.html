@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #2badee;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 justify-between">
+<div class="flex size-10 shrink-0 items-center justify-center">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center">Profile</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-2xl text-slate-700 dark:text-white">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center p-6 @container">
+<div class="flex flex-col items-center gap-4 w-full">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-primary/20" data-alt="Professional portrait of Alex Rivera in modern clothing" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAptNDsM2oNDOKYLYcoeGxAtQ1Gv5gTAObRUSFW8Z464VbqVyPNOxE8CY0Te2Wjrqa63nfP1UrHdjnpgI1nu04ZcCg0-lSQyJG3-VgcjwmmfcpeYct4qeUx-XI4rW3386u1dtRx5oSZHfOlKU5zD7l4nUm9dpgeNsdyGqhZsZ0-Mm1UZDMHLlFxB4xg-LketqPHNYvJW6EWYqBM4r7t90DrFU_vlL7pypFPBO70h3W7c3CgT7jC-Y02AHbn2DJIAjlj3KbeePVnchyQ");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-white p-1 rounded-full border-2 border-background-dark">
+<span class="material-symbols-outlined text-xs block" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+</div>
+<div class="flex flex-col items-center text-center">
+<h1 class="text-2xl font-bold tracking-tight">Alex Rivera</h1>
+<p class="text-slate-500 dark:text-[#92b7c9] text-sm font-medium">@arivera • San Francisco, CA</p>
+<div class="flex items-center gap-1 mt-1 text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">star</span>
+<p class="text-slate-500 dark:text-[#92b7c9] text-sm font-bold">4.9 <span class="font-normal">(128 reviews)</span></p>
+</div>
+</div>
+<div class="flex gap-3 w-full max-w-sm mt-2">
+<button class="flex-1 flex items-center justify-center gap-2 rounded-xl h-11 bg-primary text-white text-sm font-bold tracking-wide shadow-lg shadow-primary/20">
+<span>Edit Profile</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-11 w-11 bg-slate-200 dark:bg-[#233c48] text-slate-700 dark:text-white">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Stats Dashboard -->
+<section class="px-4 py-2">
+<div class="flex gap-4">
+<div class="flex-1 flex flex-col gap-1 rounded-xl p-5 border border-slate-200 dark:border-[#325567] bg-white dark:bg-transparent">
+<div class="flex items-center justify-between text-slate-500 dark:text-[#92b7c9]">
+<p class="text-xs font-semibold uppercase tracking-wider">Earnings</p>
+<span class="material-symbols-outlined text-primary text-lg">payments</span>
+</div>
+<p class="text-2xl font-bold tracking-tight">$1,240.00</p>
+<p class="text-[10px] text-emerald-500 font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12% this month
+                </p>
+</div>
+<div class="flex-1 flex flex-col gap-1 rounded-xl p-5 border border-slate-200 dark:border-[#325567] bg-white dark:bg-transparent">
+<div class="flex items-center justify-between text-slate-500 dark:text-[#92b7c9]">
+<p class="text-xs font-semibold uppercase tracking-wider">Rentals</p>
+<span class="material-symbols-outlined text-primary text-lg">shopping_bag</span>
+</div>
+<p class="text-2xl font-bold tracking-tight">42</p>
+<p class="text-[10px] text-slate-400 font-medium">Lifetime bookings</p>
+</div>
+</div>
+</section>
+<!-- Tabs Navigation -->
+<nav class="mt-4 border-b border-slate-200 dark:border-[#325567]">
+<div class="flex px-4 overflow-x-auto no-scrollbar">
+<a class="relative flex flex-col items-center justify-center py-4 px-4 flex-1 whitespace-nowrap" href="#">
+<span class="text-sm font-bold text-primary">Wardrobe</span>
+<div class="active-tab-indicator"></div>
+</a>
+<a class="flex flex-col items-center justify-center py-4 px-4 flex-1 whitespace-nowrap" href="#">
+<span class="text-sm font-bold text-slate-500 dark:text-[#92b7c9]">Bookings</span>
+</a>
+<a class="flex flex-col items-center justify-center py-4 px-4 flex-1 whitespace-nowrap" href="#">
+<span class="text-sm font-bold text-slate-500 dark:text-[#92b7c9]">Saved</span>
+</a>
+</div>
+</nav>
+<!-- Grid Content (Wardrobe) -->
+<main class="p-4">
+<div class="grid grid-cols-2 gap-4">
+<!-- Add New Item Card -->
+<button class="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-[#325567] aspect-square bg-slate-50 dark:bg-slate-900/50 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">
+<span class="material-symbols-outlined text-3xl text-primary">add_circle</span>
+<span class="text-xs font-bold text-slate-500 dark:text-[#92b7c9]">List New Item</span>
+</button>
+<!-- Item Card 1 -->
+<div class="group relative rounded-xl overflow-hidden aspect-square bg-cover bg-center flex flex-col justify-end p-3" data-alt="Modern traditional kimono on display" style='background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCN1QB-Ohjfun4zTuBCrbfmEKTgXZMcsh6WWtIz57Oj3gn0F6vQoYvl12RBelOmnXNl3QnwgVHpA-MnDyxCF1N-_yGGRkNg0DO5CuAbBSKNYQvOBUOFwcX6GbsUzxlaXL-ffp2yDAqVpaDYUMhzVis6LesmN2iy9G8T4lK-NBoLCFpd_rmTgaXm_ffJPvNleaXsJFVCh017Hs3tWjm-Puv_Oou91-RcMeX3JIG4_Dzkis2Rx5Cu2broJh9HJjMZXfN0Qx-W8I41kXMc");'>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-emerald-500/90 text-[10px] font-bold text-white uppercase tracking-wider">Active</div>
+<p class="text-white text-sm font-bold leading-tight line-clamp-1">Traditional Kimono</p>
+<p class="text-slate-300 text-[10px]">$45/day</p>
+</div>
+<!-- Item Card 2 -->
+<div class="group relative rounded-xl overflow-hidden aspect-square bg-cover bg-center flex flex-col justify-end p-3" data-alt="High-end hiking and camping gear set" style='background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAapLlg3IOLSVlUrs9rS9WSZAk3OtyaP-y3DUrmC3gcRcZ3EzgRDR3Muotm1frXFv5-ltwidKqHCpsk5C_rtE7vuPUSGCfIW41rWaGuilGE8DBOFw8Um0oF4iyA2F2_J-CwLiFh0F-dSmnH_p6qMm_lKu8rlHOXZpv6olHv7vw_5fD3QiFQBAax_kR7BFm3vPr3N7v0cYE_drdL-fK13PiQZo0ta_aXH-RmaZIa9Q39EZ0TD3lyco56njRrTgd4F4ct_GPCVBNnm96z");'>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-primary/90 text-[10px] font-bold text-white uppercase tracking-wider">Rented</div>
+<p class="text-white text-sm font-bold leading-tight line-clamp-1">Hiking Gear Set</p>
+<p class="text-slate-300 text-[10px]">$30/day</p>
+</div>
+<!-- Item Card 3 -->
+<div class="group relative rounded-xl overflow-hidden aspect-square bg-cover bg-center flex flex-col justify-end p-3" data-alt="Professional mountain bike on a trail" style='background-image: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAidHVlEeVdng7-JwIf7Y7MVI17auY31I2FJXMCMdselI8fcKr0rjQ0s4qe8bqvDRLoklJ6tcn72jxX_kXCwmAut1zXN3KDrC2ET5_yqjyt9BfkYPYDUQkBOwxewZsBhsPqC3vqI8t2ym5dNyMLCCfKqd48Z-QQGSDdu2ch__ygTLgVbwv4smToCf8nGS4kWuOCEmv0EJariVrllQ8E3uBd4OTO1xNH1vyn45swnDpq1MjKOtZBWE9kGPsMu0uoWSnARPYkUExeBOXh");'>
+<div class="absolute top-2 right-2 px-2 py-1 rounded bg-slate-500/90 text-[10px] font-bold text-white uppercase tracking-wider">Draft</div>
+<p class="text-white text-sm font-bold leading-tight line-clamp-1">Mountain Bike</p>
+<p class="text-slate-300 text-[10px]">$60/day</p>
+</div>
+</div>
+</main>
+<!-- iOS Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-[#325567] pb-6 pt-2 z-50">
+<div class="flex justify-around items-center px-4 h-16">
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">search</span>
+<span class="text-[10px] font-medium">Search</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined text-2xl">add_box</span>
+<span class="text-[10px] font-medium">List</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 relative">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+<span class="text-[10px] font-medium">Inbox</span>
+<div class="absolute top-0 right-1 w-2 h-2 bg-primary rounded-full"></div>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

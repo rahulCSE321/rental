@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | Peer-to-Peer Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .role-card-selected {
+            border-color: #2badee;
+            background-color: rgba(43, 173, 238, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white min-h-screen">
+<div class="max-w-[480px] mx-auto min-h-screen flex flex-col px-6 pb-10">
+<header class="flex items-center py-6 justify-between">
+<div class="text-white flex size-10 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined text-[28px]">arrow_back</span>
+</div>
+<h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-10">Create Account</h2>
+</header>
+<div class="mt-4 mb-8">
+<h1 class="text-3xl font-bold text-white mb-2 tracking-tight">Join the community</h1>
+<p class="text-[#92b7c9] text-base">Start renting or lending items today.</p>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col">
+<p class="text-white text-sm font-semibold leading-normal pb-2">Full Name</p>
+<input class="form-input w-full rounded-xl text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#325567] bg-[#192b33] focus:border-primary h-14 placeholder:text-[#5d8396] px-4 text-base font-normal leading-normal" placeholder="Enter your full name" value=""/>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-semibold leading-normal pb-2">Email</p>
+<input class="form-input w-full rounded-xl text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#325567] bg-[#192b33] focus:border-primary h-14 placeholder:text-[#5d8396] px-4 text-base font-normal leading-normal" placeholder="example@email.com" type="email" value=""/>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-semibold leading-normal pb-2">Username</p>
+<input class="form-input w-full rounded-xl text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#325567] bg-[#192b33] focus:border-primary h-14 placeholder:text-[#5d8396] px-4 text-base font-normal leading-normal" placeholder="Choose a username" value=""/>
+</div>
+<div class="flex flex-col">
+<p class="text-white text-sm font-semibold leading-normal pb-2">Password</p>
+<div class="flex w-full items-stretch relative">
+<input class="form-input w-full rounded-xl text-white focus:outline-0 focus:ring-1 focus:ring-primary border border-[#325567] bg-[#192b33] focus:border-primary h-14 placeholder:text-[#5d8396] px-4 pr-12 text-base font-normal leading-normal" placeholder="Min. 8 characters" type="password" value=""/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-[#92b7c9] cursor-pointer">
+<span class="material-symbols-outlined text-[22px]">visibility</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<p class="text-white text-sm font-semibold leading-normal pb-3">I want to...</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="role-card-selected group flex flex-col items-center justify-center p-5 border-2 rounded-2xl cursor-pointer transition-all duration-200">
+<div class="bg-primary/20 text-primary size-12 rounded-full flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[28px]">shopping_bag</span>
+</div>
+<span class="text-white font-bold text-sm">Rent Items</span>
+<span class="text-[#92b7c9] text-[11px] mt-1">Browse &amp; Book</span>
+</div>
+<div class="flex flex-col items-center justify-center p-5 border-2 border-[#325567] bg-[#192b33] rounded-2xl cursor-pointer hover:border-primary/50 transition-all duration-200">
+<div class="bg-white/5 text-[#92b7c9] size-12 rounded-full flex items-center justify-center mb-3 group-hover:text-primary">
+<span class="material-symbols-outlined text-[28px]">sell</span>
+</div>
+<span class="text-white font-bold text-sm">List Items</span>
+<span class="text-[#92b7c9] text-[11px] mt-1">Lend &amp; Earn</span>
+</div>
+</div>
+<p class="text-[#5d8396] text-[11px] mt-3 text-center italic">Select at least one to set up your primary profile mode.</p>
+</div>
+<div class="flex items-start gap-3 mt-6 px-1">
+<input class="mt-1 size-5 rounded border-[#325567] bg-[#192b33] text-primary focus:ring-primary focus:ring-offset-background-dark" id="terms" type="checkbox"/>
+<label class="text-sm text-[#92b7c9] leading-tight" for="terms">
+            I agree to the <span class="text-primary font-semibold">Terms of Service</span> and <span class="text-primary font-semibold">Privacy Policy</span>.
+        </label>
+</div>
+<div class="mt-6">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-colors text-lg shadow-lg shadow-primary/20">
+            Sign Up
+        </button>
+</div>
+<div class="relative my-8">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-[#325567]"></div>
+</div>
+<div class="relative flex justify-center text-sm font-medium">
+<span class="bg-background-dark px-4 text-[#5d8396] uppercase tracking-widest text-[10px]">Or continue with</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-8">
+<button class="flex items-center justify-center gap-2 border border-[#325567] bg-[#192b33] py-3.5 rounded-xl hover:bg-[#253d48] transition-colors">
+<img alt="Google" class="size-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaB4BdX680S5kJWqb-qpAiO7I7Qi_fqqrASpoTTp5IroCl6jpZPRTwyK0YPd7MoKvHNCKJAChkMgH69asiC39CYvT20Z0XH3nxp70HovYAAiAsoOq27OUACgfGM3MGQ7vWpW-Mb68XbsOPdaBlyxqeJ3zSFWLghX-trmHOBABY45JljlQYbmxZ8Y9WqXxc1lgYBUMsu4_oN8nKr1dFa2xIDMbvXXy-LaNyXkVj44uaxPdsse0DGy727yEw_hqki_GBkBPMfon_EQAC"/>
+<span class="text-sm font-semibold">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 border border-[#325567] bg-[#192b33] py-3.5 rounded-xl hover:bg-[#253d48] transition-colors">
+<span class="material-symbols-outlined text-[22px]">ios</span>
+<span class="text-sm font-semibold">Apple</span>
+</button>
+</div>
+<div class="mt-auto pt-4 text-center">
+<p class="text-[#92b7c9] text-sm">
+            Already have an account? 
+            <a class="text-primary font-bold ml-1 hover:underline" href="#">Log In</a>
+</p>
+</div>
+</div>
+
+</body></html>

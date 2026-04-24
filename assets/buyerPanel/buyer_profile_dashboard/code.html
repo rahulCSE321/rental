@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Buyer Profile Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col pb-24">
+<!-- Top App Bar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight">Profile</h1>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+<span class="material-symbols-outlined text-2xl">more_horiz</span>
+</div>
+</nav>
+<!-- Profile Header Section -->
+<header class="flex flex-col items-center px-6 pt-4 pb-6">
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-tr from-primary to-blue-400 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative bg-center bg-no-repeat aspect-square bg-cover rounded-full h-32 w-32 border-4 border-background-light dark:border-background-dark shadow-xl" data-alt="Professional profile portrait of a stylish young male renter" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC923PAOF_SYfAuw175JvLkjX87GQ9Re4JbBmR8uxjRY3mkRpya4q9XCL4zmOqPaqg1-XUKRFIk0vYmP1k_GTargg4LT3dd0xw-5g-tsZTkOfCtnmhHWU5gzPvhKtO4LkjhqX6Df8yWxAMPelY_UMTZsiU08U4TFMDZyErTxI3xsXmoU3RYCcc63EG63rjKkcHcpBVGWsqM4PZmEtD8C35Wi1OktzgzBJXXmDtftBEipTKBJo1FY_3H7FfKJ3ehnN3AV2_u6rxagD9n");'>
+</div>
+<div class="absolute bottom-1 right-1 bg-primary text-background-dark rounded-full p-1 border-2 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-[16px] block" style="font-variation-settings: 'FILL' 1">verified</span>
+</div>
+</div>
+<div class="mt-4 text-center">
+<h2 class="text-2xl font-bold tracking-tight">Alex Sterling</h2>
+<div class="flex items-center justify-center gap-2 mt-1">
+<span class="bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border border-primary/20">Platinum Renter</span>
+</div>
+<p class="text-slate-500 dark:text-[#92b7c9] text-sm mt-1">Member since March 2022</p>
+</div>
+<div class="flex w-full max-w-sm gap-3 mt-6">
+<button class="flex-1 h-12 rounded-full bg-slate-200 dark:bg-[#233c48] text-slate-900 dark:text-white text-sm font-bold tracking-wide transition-all active:scale-95">
+                Edit Profile
+            </button>
+<button class="flex-1 h-12 rounded-full bg-primary text-background-dark text-sm font-bold tracking-wide transition-all active:scale-95 shadow-lg shadow-primary/20">
+                Settings
+            </button>
+</div>
+</header>
+<!-- Stats Section -->
+<section class="px-4 py-2">
+<div class="flex justify-between items-center bg-slate-100 dark:bg-[#16252d] rounded-2xl p-4">
+<div class="flex flex-col items-center flex-1 border-r border-slate-200 dark:border-[#325567]">
+<p class="text-xl font-bold">24</p>
+<p class="text-xs text-slate-500 dark:text-[#92b7c9] font-medium">Rentals</p>
+</div>
+<div class="flex flex-col items-center flex-1 border-r border-slate-200 dark:border-[#325567]">
+<p class="text-xl font-bold">156</p>
+<p class="text-xs text-slate-500 dark:text-[#92b7c9] font-medium">Saved</p>
+</div>
+<div class="flex flex-col items-center flex-1">
+<p class="text-xl font-bold">42</p>
+<p class="text-xs text-slate-500 dark:text-[#92b7c9] font-medium">Reviews</p>
+</div>
+</div>
+</section>
+<!-- Tabs Section -->
+<section class="mt-4 flex-1">
+<div class="sticky top-[68px] z-40 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-[#325567] px-4 flex">
+<a class="flex-1 flex flex-col items-center py-3 border-b-2 border-primary text-primary" href="#">
+<span class="text-xs font-bold tracking-wide">MY BOOKINGS</span>
+</a>
+<a class="flex-1 flex flex-col items-center py-3 border-b-2 border-transparent text-slate-400 dark:text-[#92b7c9]" href="#">
+<span class="text-xs font-bold tracking-wide">SAVED ITEMS</span>
+</a>
+<a class="flex-1 flex flex-col items-center py-3 border-b-2 border-transparent text-slate-400 dark:text-[#92b7c9]" href="#">
+<span class="text-xs font-bold tracking-wide">PAST RENTALS</span>
+</a>
+</div>
+<!-- Tab Content: My Bookings -->
+<div class="p-4 space-y-4">
+<h3 class="text-sm font-bold text-slate-500 dark:text-[#92b7c9] uppercase tracking-widest mb-4">Active Rentals</h3>
+<!-- Booking Card 1 -->
+<div class="bg-white dark:bg-[#1a2b34] rounded-2xl p-3 flex gap-4 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="w-24 h-24 rounded-xl bg-cover bg-center shrink-0" data-alt="Luxury gold and cream embroidered sherwani" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAY_rxw48qD9pSZ7Ps1bs5mEYXSBAqszsdsucdmozOogb9VW5HdPydK8dtyAPkbET_NYAvRK1jepz447Bnd8mjVMUoqZH-Cub1HSIQdHySjdVy3CqkNJBFFmAgVzAnWHCJotxJmPPuaeT4_1lAg--t3mhpGh7pkuvdyP1Ikk9gfKE9aVgWmqRnAOH85ZqWfP3EVidS80Ct7ZN7PrOlof7vZOUNJxVUuteDxkcQwz8qkIJDrfooOitHO7CMwPa5_xNEo2JbA6QXWEuc0");'>
+</div>
+<div class="flex flex-col justify-between py-1 flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">Royal Gold Sherwani</h4>
+<span class="bg-green-500/10 text-green-500 text-[10px] font-bold px-2 py-0.5 rounded">IN USE</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-[#92b7c9] mt-1">Due: Oct 24, 2023</p>
+</div>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<p class="text-sm font-bold">2d : 14h : 45m left</p>
+</div>
+</div>
+</div>
+<!-- Booking Card 2 -->
+<div class="bg-white dark:bg-[#1a2b34] rounded-2xl p-3 flex gap-4 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="w-24 h-24 rounded-xl bg-cover bg-center shrink-0" data-alt="Modern professional road racing bicycle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC69egBBecYh_yiMHhWAoQLnMSiy3yoyTzOe8PuMkS8l-YA6xAE21f6q9sLO3NQEONZVhnXzK5IlrI4izps0rMcuhQgIDILRBHye_YAii4Uaq3Dz-SfZjCZ8mulxSfeTpSG7hkSsqeOQaJvpXUoEMmsCo-MMpJVaXyWKLLKas5WcBx0G7bKG5cr4wkPtxO3rRBNIPDYXRXMSIr2Y0KMwmBKq4fJyV6Dlxt37rMPE9z5InPI7lBW7VM64iiiMxNtD5BliIdx15sLvbxC");'>
+</div>
+<div class="flex flex-col justify-between py-1 flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-base leading-tight">Specialized Road Bike</h4>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-0.5 rounded">TRANSIT</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-[#92b7c9] mt-1">Start: Oct 26, 2023</p>
+</div>
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+<p class="text-sm font-medium italic">Arriving in 3 hours</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Saved Preview (Instagram Style Grid) -->
+<div class="px-4 mt-4">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-sm font-bold text-slate-500 dark:text-[#92b7c9] uppercase tracking-widest">Recently Saved</h3>
+<span class="text-primary text-xs font-bold">View All</span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="Red silk wedding sherwani" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEpie46tZcSR23PvHfauTVf2JZsB2BUeYH_c1Lqhb62Lhli9a8Ge24sTqzCNeO-Ok0kqiwo1Xdrp2oX4RbyMmOr5y0Tu8dB4mKpDXQzOnJ4vkZa5SkfQC_gq0ZZQBMFKuz7CwIu1I4C5Xp9pitxoKT2T24f17WtXmS7VUmFtB7Y79tRCGWuo0iBbMVZWkK6Ratl1u4pzS5oa4EDOF-nWZ-5EXzh31mzwwJmDWZxa9iEOMIW0fyW9GtdP1LpK0tKpeeMBs2k6EFvrNq");'>
+<div class="absolute top-1 right-1"><span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1">favorite</span></div>
+</div>
+<div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="High-end tennis racket with bag" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAldlJLOCUwBpXhRMUmiYwM8nRqK6RWS3M8HurRmWiCEJEoNhxp9RsBuBOF5wDy9Y3tx2pZzGo9yJjU60yzQ4hELhaGq1AovvxbGMOUFbKVXUln6Ug0NQVRO7X32HXWxEGCj5z-swSxYMzDdelN4BbVqwNggWouA99s5CMBOJpSAfWi4Wig53s2BOLtKctX218OWlcDB7qjKZ-PrnMPvZCRAA-ssW7pygRogRTkYu4_HAy5WMJopPbj61Ejnr6t7NLG6g6T_hGKfsN4");'>
+<div class="absolute top-1 right-1"><span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1">favorite</span></div>
+</div>
+<div class="aspect-square rounded-lg bg-cover bg-center relative" data-alt="White traditional wedding attire" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3XnuYTNUDrDqwH3_uBCLBN0Y0s1_-SmM56tXmol9u_CMoTP2b2nRTuIaC9kENFS1iQVsSwGxSoi2IQSjjZxg2tNvqORLE6juVHsL9DuGf4oKwts8eq1h4GbuWqDkQpRtNTosy58ZTC3dUNKEHuH6M8LYY9xJsRJcho9M64vcIJdZ0emBR8h3MHA-C67l4WCiCoRs3BtXSxNPxaqsbvWBQWK4c8vCPeTQgOyTrtumm1FNjH5fXktv8EpQcYfmJvlWQkXpEo9lQ6eh-");'>
+<div class="absolute top-1 right-1"><span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1">favorite</span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 px-6 pb-8 pt-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[28px]">home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[28px]">explore</span>
+</button>
+<!-- Center Plus Button -->
+<div class="relative -mt-10">
+<button class="bg-primary h-14 w-14 rounded-full flex items-center justify-center text-background-dark shadow-lg shadow-primary/30 border-4 border-background-light dark:border-background-dark active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[28px]">chat_bubble</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1">person</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Explore &amp; Discover</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2badee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101c22",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-auto-rows: 10px;
+            gap: 12px;
+        }
+        .masonry-item-tall { grid-row: span 26; }
+        .masonry-item-short { grid-row: span 20; }
+        .masonry-item-medium { grid-row: span 23; }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+<!-- Top Navigation Bar / Search Area -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 pb-2 justify-between">
+<h1 class="text-2xl font-bold leading-tight tracking-tight">Explore</h1>
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800">
+<span class="material-symbols-outlined text-[24px]">tune</span>
+</button>
+</div>
+<!-- Search Bar Component -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full overflow-hidden">
+<div class="text-slate-400 flex border-none bg-slate-200/50 dark:bg-slate-800/50 items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-200/50 dark:bg-slate-800/50 focus:border-none h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-4 pl-2 text-base font-normal" placeholder="Search for items, brands, or styles" value=""/>
+</div>
+</label>
+</div>
+<!-- Horizontal Scroll Categories -->
+<div class="flex gap-3 p-4 overflow-x-auto no-scrollbar">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary px-4">
+<p class="text-white text-sm font-semibold">All</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<span class="material-symbols-outlined text-[18px]">flatware</span>
+<p class="text-sm font-medium">Weddings</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<span class="material-symbols-outlined text-[18px]">sports_tennis</span>
+<p class="text-sm font-medium">Sports</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<span class="material-symbols-outlined text-[18px]">devices</span>
+<p class="text-sm font-medium">Tech</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<span class="material-symbols-outlined text-[18px]">celebration</span>
+<p class="text-sm font-medium">Parties</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-slate-800 px-4">
+<span class="material-symbols-outlined text-[18px]">diamond</span>
+<p class="text-sm font-medium">Luxury</p>
+</div>
+</div>
+</header>
+<!-- Main Content: Masonry Grid -->
+<main class="px-4 pb-24">
+<div class="masonry-grid">
+<!-- Item 1 (Tall) -->
+<div class="masonry-item-tall relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 group">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Model wearing a designer red wedding lehenga" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCphBujnnjPS9P31XYB2yDY6glXqulT8kLUm1_X_SBeDSYmhYKitJ8IxIHtpuF5vKB-gHu83NHQYFkOdqd9t4EjSu_GkCe_e_PnvEAcpnCIhJeR0Jei4wQQF5kZvJruy4f7zqh0hIg-NI6oXU5TctbYsGfqOWJ-XKvWy3tGVnOYNdDk7ZgdLm-htDouj0rTRsuJoiZcWysgqL3KW7NBZ1a7J1069Id8OKXG1lzUJc2vAWSYD41eIm10okp9icqw70LumbbZexeFh0Y_");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Bridal Lehenga</p>
+<p class="text-xs font-medium opacity-90">$45/day</p>
+</div>
+</div>
+<!-- Item 2 (Medium) -->
+<div class="masonry-item-medium relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A professional DSLR camera with a large lens on a wooden table" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBCuAer1WRWl72iUFYebZkKnCrQno1Zwx_JBPSpH4PdOc_Wpd3SkkNeCzSk9GqbzCpLF-bfWkyBgosVnYmtF4hTAwXn7jexaX8Som4Nm3WIe9bPT5_olG3i81kFuZ6erL8gLXETkP_VFQq6CmGaUEerLXXgRAZgjKT-6Mx9EBbJ3YuGQo9YheCYEMi-Pd6l-D1jWBQ5PC_Rqr1lFihFd8KKpGOIuZFolX8q5b__R1LZpTCk4gvHJTlvisV4gGKE1G4NZhR_TeAnes6Y");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Canon EOS R5 Kit</p>
+<p class="text-xs font-medium opacity-90">$30/day</p>
+</div>
+</div>
+<!-- Item 3 (Short) -->
+<div class="masonry-item-short relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A modern electric guitar against a minimalist wall" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuA4J_5GwdrdHdnfVFKSRIGNdjglqIX8_I2pQ64_jrbsJlJTD-Kouv-YLuats6LODQ1e5-aagtEL5xgCWLbL_Y5r92gTGKn0s5FaVPSbVet68-0Wt6s2DEea7lyZ-PcmPRP6l12jYxiXKQqEFgBQJrVkLS38xl1pgz_ZtRwlP3y4PAg_hyO0t5rnB0Nebk2iVZBLPvgpYqHRcU0SVr2-9zlB5yKjVII1AuGeCcH3z_BRGB6ON06cXnw8YZww2iJja-rgqd4rfmBg1EBB");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Fender Stratocaster</p>
+<p class="text-xs font-medium opacity-90">$15/day</p>
+</div>
+</div>
+<!-- Item 4 (Tall) -->
+<div class="masonry-item-tall relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A luxury velvet tuxedo jacket in emerald green" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBFqydBMnZ9Ijub2Zz0et8w5jTgbXHFTuGiL72COXbsJc279bFgm_0sdfz1sSMdLxXPVjNUUjRXd9P0mneDlor24vh3Dj4nd6ZKAKM0GR2lsQ2_Z_lvoUXiLC4XxsWwuXpu486MviJi8TEnm9n-7yDV5m59WHDtxETva7tnOPheu0gRmn_Ef0R6JMyfMFETQoGUC95aLlp4f0uHr-HEHbFOlJPNT2ZAX2v1N-IURQiYI_lw4qtXGwxrPEhvdBg6DVCB_2aeiJcF3tIZ");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white text-primary">
+<span class="material-symbols-outlined text-[20px] fill-1">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Velvet Tuxedo</p>
+<p class="text-xs font-medium opacity-90">$25/day</p>
+</div>
+</div>
+<!-- Item 5 (Medium) -->
+<div class="masonry-item-medium relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Snowboard standing in deep fresh snow" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAFVgyRuIn1E4hc5lMy3-9rbzhg75IVx3l86znAV5siLyX23_e5REuZMbJ2_SiRkSmogvmt770UtljNKAE0ytIaXKe_AjhgoUMMW0Z7BudikphK1Nw-90DdP__lmOOxJRjolDWMQk-QnXOq_3CKWpS5AHw1yO4gofYB9xRpIhec62CNadW1zbFqLrgHy39wMnzTZp3hcq9ayHr0_rX7ChasojxeEX99pZX0maNlvmDTXbyKbKcl9YX6TfgMc_s9iyN2ocZ9AU_QFVy0");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Burton Snowboard</p>
+<p class="text-xs font-medium opacity-90">$12/day</p>
+</div>
+</div>
+<!-- Item 6 (Tall) -->
+<div class="masonry-item-tall relative overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Classic vintage film projector on a tripod" style='background-image: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.8) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuD56QgDHYjEHVOj9pl3b7q8J6MS6hxTcxfU-pTFaarJJHIbaWSoSuZUnqgz6_-gJEugLwDrz-ETd-LK8RKHfKhCvEs4LGXLHcPjm3NcVau8S9uetQBUCR2Bej7HyJQ_ZhBOYCNz4vrpArRmAxnnQIAKh1gxM_sKUsgQsx9bUQ2pvkOgtpSYSiII-e_QIKdzzT-lb3ayf8bY-bwlFN0uxr25u1TWwRmmHqB4cMheJrSHn30eunlkpGIE2S1qgMDJmHVq158NxuP8Kh53");'></div>
+<div class="absolute top-2 right-2 size-8 flex items-center justify-center rounded-full bg-black/20 backdrop-blur-sm text-white">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</div>
+<div class="absolute bottom-3 left-3 right-3 text-white">
+<p class="text-sm font-bold truncate">Vintage Projector</p>
+<p class="text-xs font-medium opacity-90">$20/day</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-[60] pb-6 pt-2 px-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[28px]">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[28px] fill-1">explore</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<!-- Central Plus Button -->
+<button class="relative -top-5 flex size-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/40 border-4 border-background-light dark:border-background-dark">
+<span class="material-symbols-outlined text-[32px] font-bold">add</span>
+</button>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[28px]">chat_bubble</span>
+<span class="text-[10px] font-medium">Messages</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[28px]">account_circle</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>
